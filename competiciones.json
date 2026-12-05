@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:02:13.725Z",
+ "updated": "2026-12-05T14:27:46.172Z",
  "comps": [
   {
    "cat": "",
@@ -310,6 +310,24 @@
    "deadline": "",
    "url": "https://kimuracup.smoothcomp.com/en/event/35753",
    "posterUrl": "https://smoothcomp.com/pictures/t/10424911-44h7/kimura-cup-madrid-2027.jpg",
+   "src": "smoothcomp"
+  },
+  {
+   "id": "sc-37013",
+   "name": "INTERNATIONAL IIEXPO EUROPEAN | OSO DURO",
+   "date": "2027-02-07",
+   "end": "2027-02-07",
+   "city": "Zamudio Bizkaia",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://smoothcomp.com/en/event/37013",
+   "posterUrl": "https://smoothcomp.com/pictures/t/11030108-dh5d/international-iiexpo-european-oso-duro-2027.jpg",
    "src": "smoothcomp"
   },
   {
