@@ -1,66 +1,6 @@
 {
- "updated": "2026-12-05T14:27:46.172Z",
+ "updated": "2026-12-06T14:29:34.335Z",
  "comps": [
-  {
-   "cat": "",
-   "city": "El Papiol, Barcelona",
-   "country": "España",
-   "date": "2026-12-05",
-   "deadline": "",
-   "end": "2026-12-05",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "BCN Challenge Winter 2026",
-   "org": "Smoothcomp",
-   "poster": "60a0bb11c630fb68f341e25a882ae0a4",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/32650",
-   "id": "sc-32650"
-  },
-  {
-   "cat": "",
-   "city": "Sevilla",
-   "country": "España",
-   "date": "2026-12-05",
-   "deadline": "",
-   "end": "2026-12-05",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "Spain BJJ Cup GI & NO-GI 2026",
-   "org": "Smoothcomp",
-   "poster": "8413e5a58e35cfd852451f180ce2c7ae",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/34441",
-   "id": "sc-34441"
-  },
-  {
-   "cat": "",
-   "city": "Baiona",
-   "country": "España",
-   "date": "2026-12-05",
-   "deadline": "",
-   "end": "2026-12-05",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "Grand Slam Baiona – D-BJJ",
-   "org": "Smoothcomp",
-   "poster": "665d22fc66c3e6c4b67c14c3d745fe80",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/34473",
-   "id": "sc-34473"
-  },
   {
    "id": "sc-36330",
    "name": "WN PRO OPENS - MADRID",
