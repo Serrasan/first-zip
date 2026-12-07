@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-06T14:29:34.335Z",
+ "updated": "2026-12-07T17:11:16.871Z",
  "comps": [
-  {
-   "id": "sc-36330",
-   "name": "WN PRO OPENS - MADRID",
-   "date": "2026-12-06",
-   "end": "2026-12-06",
-   "city": "Madrid",
-   "country": "España",
-   "org": "Smoothcomp",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "cat": "",
-   "deadline": "",
-   "url": "https://smoothcomp.com/en/event/36330",
-   "posterUrl": "https://smoothcomp.com/pictures/t/10662717-lr8s/wn-pro-opens-madrid-2026.jpg",
-   "src": "smoothcomp"
-  },
   {
    "cat": "",
    "city": "Zaragoza",
@@ -250,6 +232,24 @@
    "deadline": "",
    "url": "https://kimuracup.smoothcomp.com/en/event/35753",
    "posterUrl": "https://smoothcomp.com/pictures/t/10424911-44h7/kimura-cup-madrid-2027.jpg",
+   "src": "smoothcomp"
+  },
+  {
+   "id": "sc-37065",
+   "name": "CIRCUITO CANARIO DE BJJ 2026/27 - 4ª Etapa",
+   "date": "2027-02-06",
+   "end": "2027-02-06",
+   "city": "Las Palmas de Gran Canaria",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://circuitocanariobjj.smoothcomp.com/en/event/37065",
+   "posterUrl": "https://smoothcomp.com/pictures/t/11067973-atss/circuito-canario-de-bjj-2026-4a-etapa-2027.jpg",
    "src": "smoothcomp"
   },
   {
