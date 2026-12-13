@@ -1,26 +1,6 @@
 {
- "updated": "2026-12-12T20:51:37.874Z",
+ "updated": "2026-12-13T20:01:16.710Z",
  "comps": [
-  {
-   "cat": "",
-   "city": "Zaragoza",
-   "country": "España",
-   "date": "2026-12-12",
-   "deadline": "",
-   "end": "2026-12-12",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "Kimura Cup Zaragoza 2026",
-   "org": "Smoothcomp",
-   "poster": "0ad0959adf6d4dfa80c92ce148205885",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/35155",
-   "id": "sc-35155"
-  },
   {
    "cat": "",
    "city": "La Nucía (Alicante)",
@@ -431,6 +411,24 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/36666",
    "posterUrl": "https://smoothcomp.com/pictures/t/10921658-lm6k/yamato-championship-2027.jpg",
+   "src": "smoothcomp"
+  },
+  {
+   "id": "sc-37200",
+   "name": "Apex Ibérica bjj",
+   "date": "2027-04-24",
+   "end": "2027-04-24",
+   "city": "Granada",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://smoothcomp.com/en/event/37200",
+   "posterUrl": "https://smoothcomp.com/pictures/t/11130055-ajux/apex-iberica-bjj-2027.jpg",
    "src": "smoothcomp"
   },
   {
