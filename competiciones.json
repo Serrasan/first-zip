@@ -1,65 +1,6 @@
 {
- "updated": "2026-12-13T20:01:16.710Z",
+ "updated": "2026-12-14T22:52:12.768Z",
  "comps": [
-  {
-   "cat": "",
-   "city": "La Nucía (Alicante)",
-   "country": "España",
-   "date": "2026-12-12",
-   "deadline": "",
-   "end": "2026-12-13",
-   "mods": [
-    "nogi"
-   ],
-   "name": "Campeonato de España ADCC",
-   "org": "ADCC",
-   "poster": "e5e22e719f2196380656dedac152796d",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/35745",
-   "id": "sc-35745"
-  },
-  {
-   "cat": "",
-   "city": "Madrid",
-   "country": "España",
-   "date": "2026-12-13",
-   "deadline": "",
-   "end": "2026-12-13",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "All Stars BJJ Madrid",
-   "org": "Smoothcomp",
-   "poster": "6ace36c15c0f044fd2bd929d92e0722e",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/33644",
-   "id": "sc-33644"
-  },
-  {
-   "cat": "",
-   "city": "Euskadi",
-   "country": "España",
-   "date": "2026-12-13",
-   "deadline": "",
-   "end": "2026-12-13",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "Nacional de Euskadi 2026 – Oso Duro",
-   "org": "Smoothcomp",
-   "poster": "8af3a9703a23ce18c67e4495da08926b",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/35539",
-   "id": "sc-35539"
-  },
   {
    "cat": "",
    "city": "Albacete",
