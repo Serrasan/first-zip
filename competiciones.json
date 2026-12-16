@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T01:19:41.662Z",
+ "updated": "2026-12-16T16:04:15.563Z",
  "comps": [
   {
    "cat": "",
@@ -317,6 +317,24 @@
    "deadline": "",
    "url": "https://spainbjjtour.smoothcomp.com/en/event/36798",
    "posterUrl": "https://smoothcomp.com/pictures/t/10907865-wq6z/castilla-y-leon-bjj-cup-gi-no-gi-2027.jpg",
+   "src": "smoothcomp"
+  },
+  {
+   "id": "sc-36501",
+   "name": "OPEN ARCHENA BJJ",
+   "date": "2027-04-03",
+   "end": "2027-04-03",
+   "city": "Murcia",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://smoothcomp.com/en/event/36501",
+   "posterUrl": "https://smoothcomp.com/pictures/t/11156023-xvl5/open-archena-bjj-2027.jpg",
    "src": "smoothcomp"
   },
   {
