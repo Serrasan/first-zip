@@ -1,46 +1,6 @@
 {
- "updated": "2026-12-19T10:51:06.518Z",
+ "updated": "2026-12-20T10:54:32.994Z",
  "comps": [
-  {
-   "cat": "",
-   "city": "Albacete",
-   "country": "España",
-   "date": "2026-12-19",
-   "deadline": "",
-   "end": "2026-12-19",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "GSLS Albacete International Open",
-   "org": "Smoothcomp",
-   "poster": "025c1656e6ef470762929f176d2d891e",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/33821",
-   "id": "sc-33821"
-  },
-  {
-   "cat": "",
-   "city": "Ibiza",
-   "country": "España",
-   "date": "2026-12-19",
-   "deadline": "",
-   "end": "2026-12-19",
-   "mods": [
-    "gi",
-    "nogi"
-   ],
-   "name": "Ibiza BJJ Cup GI & NO-GI 2026",
-   "org": "Smoothcomp",
-   "poster": "29c92ad335d4c559fa4863661653d418",
-   "price": "",
-   "priceNote": "Precio en Smoothcomp",
-   "src": "smoothcomp",
-   "url": "https://smoothcomp.com/en/event/34443",
-   "id": "sc-34443"
-  },
   {
    "cat": "Todas las categorías",
    "city": "Poliesportiu La Mina, Sant Adrià de Besòs",
