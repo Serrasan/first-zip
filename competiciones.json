@@ -1,25 +1,6 @@
 {
- "updated": "2026-12-20T10:54:32.994Z",
+ "updated": "2026-12-21T13:09:35.728Z",
  "comps": [
-  {
-   "cat": "Todas las categorías",
-   "city": "Poliesportiu La Mina, Sant Adrià de Besòs",
-   "country": "España",
-   "date": "2026-12-20",
-   "deadline": "",
-   "end": "",
-   "mods": [
-    "nogi"
-   ],
-   "name": "Campionat de Catalunya de Grappling",
-   "org": "Fed. Catalana de Lluita",
-   "poster": "99222c7458a7ea41f6523ea67fb63885",
-   "price": "",
-   "priceNote": "Por confirmar",
-   "src": "fcl",
-   "url": "https://www.fclluita.cat",
-   "id": "fcl-grappling-2026"
-  },
   {
    "cat": "",
    "city": "Castelldefels",
