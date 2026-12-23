@@ -61,9 +61,9 @@ var ENTRENOS=[
     {n:'Calentar trotando',s:1,r:'5 min'},
     {n:'4 min fuerte + 3 min suave',s:1,r:'5 rondas',nota:'Que la última salga igual que la primera'},
     {n:'Vuelta a la calma',s:1,r:'5 min',nota:'Trote muy suave o andando'}]},
-  {id:'combate',b:'cardio',t:'Ritmo de combate',min:35,foco:'Cuando se acerca una competición',ejemplo:1,timer:[300,60,5],ej:[
+  {id:'airbike',b:'cardio',t:'Airbike 10/50',min:15,foco:'Explosividad y recuperar rápido',timer:[10,50,10,300,0],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
-    {n:'5 min de trabajo + 1 min de descanso',s:1,r:'5 rondas',nota:'Bici, remo o sparring: 4 min a ritmo y el último apretando'}]},
+    {n:'10 s a tope + 50 s suave',s:1,r:'10 rondas',nota:'Airbike. Sal explosivo y sigue pedaleando en los 50 s',casa:{n:'10 s de sprawls a tope + 50 s andando',r:'10 rondas'}}]},
   {id:'final',b:'cardio',t:'Últimos 30 segundos',min:20,foco:'Rematar cuando ya no queda nada',ejemplo:1,timer:[30,90,8],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
     {n:'30 s a tope + 1 min 30 s suave',s:1,r:'8 rondas',nota:'Bici de aire, remo o cuesta',casa:{n:'30 s de sprawls + 1 min 30 s andando',r:'8 rondas'}}]},
