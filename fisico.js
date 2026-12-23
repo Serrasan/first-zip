@@ -65,9 +65,9 @@ var ENTRENOS=[
   {id:'airbike',b:'cardio',t:'Airbike 10/50',min:15,foco:'Explosividad y recuperar rápido',timer:[10,50,10,300,0],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
     {n:'10 s a tope + 50 s suave',ron:1,s:10,r:'10 rondas',nota:'Airbike. Sal explosivo y sigue pedaleando en los 50 s',casa:{n:'10 s de sprawls a tope + 50 s andando',r:'10 rondas'}}]},
-  {id:'final',b:'cardio',t:'Últimos 30 segundos',min:20,foco:'Rematar cuando ya no queda nada',ejemplo:1,timer:[30,90,8],ej:[
+  {id:'final',b:'cardio',t:'Últimos 30 segundos',min:21,foco:'Rematar cuando ya no queda nada',ejemplo:1,timer:[30,90,8,300,0],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
-    {n:'30 s a tope + 1 min 30 s suave',ron:1,s:8,r:'8 rondas',nota:'Bici de aire, remo o cuesta',casa:{n:'30 s de sprawls + 1 min 30 s andando',r:'8 rondas'}}]},
+    {n:'30 s a tope + 1 min 30 s suave',ron:1,s:8,r:'8 rondas',nota:'Airbike. Aguanta el ritmo hasta el último segundo',casa:{n:'30 s de sprawls + 1 min 30 s andando',r:'8 rondas'}}]},
 
   {id:'movi-antes',b:'movi',t:'Antes del tatami',min:8,foco:'Calienta sin estirar en frío',ejemplo:1,ej:[
     {n:'Gato-vaca',s:1,r:'10'},
