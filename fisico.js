@@ -65,9 +65,6 @@ var ENTRENOS=[
   {id:'airbike',b:'cardio',t:'Airbike 10/50',min:15,foco:'Explosividad y recuperar rápido',timer:[10,50,10,300,0],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
     {n:'10 s a tope + 50 s suave',ron:1,s:10,r:'10 rondas',nota:'Airbike. Sal explosivo y sigue pedaleando en los 50 s',casa:{n:'10 s de sprawls a tope + 50 s andando',r:'10 rondas'}}]},
-  {id:'final',b:'cardio',t:'Últimos 30 segundos',min:21,foco:'Rematar cuando ya no queda nada',ejemplo:1,timer:[30,90,8,300,0],ej:[
-    {n:'Calentar suave',s:1,r:'5 min'},
-    {n:'30 s a tope + 1 min 30 s suave',ron:1,s:8,r:'8 rondas',nota:'Airbike. Aguanta el ritmo hasta el último segundo',casa:{n:'30 s de sprawls + 1 min 30 s andando',r:'8 rondas'}}]},
 
   {id:'movi-antes',b:'movi',t:'Antes del tatami',min:8,foco:'Calienta sin estirar en frío',ejemplo:1,ej:[
     {n:'Gato-vaca',s:1,r:'10'},
@@ -77,20 +74,23 @@ var ENTRENOS=[
     {n:'Puente de hombros',s:2,r:'6',nota:'Alterna el hombro como en una upa'}]},
   {id:'movi-cadera',b:'movi',t:'Cadera y guardia',min:15,foco:'Rodillas al pecho y triángulos sin sufrir',ejemplo:1,ej:[
     {n:'90/90 inclinado hacia delante',s:2,seg:40,lado:1},
-    {n:'Rana',s:2,seg:60,nota:'Balancéate suave'},
+    {n:'Rana',s:2,seg:60,nota:'Rodillas abiertas, balancéate suave. Visto desde arriba'},
     {n:'Paloma',s:2,seg:40,lado:1,nota:'Sin dolor en la rodilla'},
     {n:'Sentadilla profunda',s:2,seg:45,nota:'Empuja las rodillas con los codos'}]},
   {id:'movi-flex',b:'movi',t:'Flexibilidad de noche',min:15,foco:'Para bajar pulsaciones y soltar piernas',ejemplo:1,ej:[
     {n:'Isquios tumbado con cinturón',s:2,seg:45,lado:1,nota:'Usa el cinturón de BJJ'},
     {n:'Flexor de cadera en la pared',s:2,seg:45,lado:1},
     {n:'Mariposa',s:2,seg:60},
-    {n:'Torsión tumbado',s:1,seg:45,lado:1}]},
+    {n:'Torsión tumbado',s:1,seg:45,lado:1,nota:'Hombros pegados al suelo. Visto desde arriba'}]},
   {id:'movi-hombro',b:'movi',t:'Hombros y espalda',min:10,foco:'Después de pelear agarres',ejemplo:1,ej:[
     {n:'Dorsal colgado o en un marco',s:2,seg:30,lado:1},
     {n:'Pecho en el marco de la puerta',s:2,seg:40,lado:1},
     {n:'Enhebrar la aguja',s:2,seg:30,lado:1},
     {n:'Muñecas en el suelo',s:2,seg:30,nota:'Dedos hacia ti, poco peso'}]}
 ];
+// Imagen de cada ejercicio (img/ej/): con * es un dibujo propio (.svg); sin *, dos fotos de dominio público (free-exercise-db): -1 inicio y -2 final
+var IMG={"Sentadilla trasera": "sentadilla", "Sentadilla búlgara con mochila": "bulgara", "Peso muerto rumano": "rumano", "Peso muerto a una pierna con mochila": "una-pierna", "Sentadilla búlgara": "bulgara", "Zancada atrás": "zancada", "Plancha Copenhague": "copenhague*", "Plancha Copenhague en una silla firme": "copenhague*", "Paseo del granjero": "granjero", "Paseo con garrafas de agua": "granjero", "Press banca": "banca", "Flexiones con pausa abajo": "flexiones", "Dominadas": "dominadas", "Remo invertido bajo una mesa firme": "remo-invertido", "Press landmine a una mano": "landmine*", "Flexiones en V (pike)": "pike*", "Remo con barra": "remo-barra", "Remo con mochila cargada": "remo-mancuernas", "Colgarse de la barra": "colgarse", "Retorcer una toalla fuerte": "toalla*", "Peso muerto con barra hexagonal": "hexagonal", "Sentadilla frontal o goblet": "frontal", "Sentadilla goblet con mochila": "goblet", "Hip thrust": "hip-thrust", "Hip thrust a una pierna": "puente-una", "Peso muerto a una pierna": "una-pierna", "Curl femoral deslizando los talones": "talones", "Empuje de trineo": "trineo", "Marcha del oso": "oso*", "Pallof press": "pallof", "Plancha tocando hombros": "plancha-hombros*", "Press militar": "militar", "Remo con apoyo en el pecho": "remo-pecho", "Fondos": "fondos", "Fondos entre dos sillas firmes": "fondos", "Dominadas supinas": "supinas", "Remo invertido con agarre supino": "remo-invertido", "Face pull o aperturas con banda": "face-pull", "Y-T-W boca abajo en el suelo": "ytw*", "Salto al cajón": "cajon", "Sentadilla con salto": "sent-salto", "Salto horizontal": "salto-horizontal", "Salto lateral de patinador": "patinador", "Saltos pogo": "pogo*", "Saltos laterales": "salto-lateral", "Pase de pecho con balón medicinal": "pase-pecho", "Flexión explosiva con manos en alto": "flexion-alta", "Flexiones pliométricas": "flexion-plio", "Balón medicinal al suelo": "balon-suelo", "Sprawl explosivo": "sprawl*", "Lanzamiento rotacional a la pared": "rotacional*", "Entrada de derribo explosiva": "derribo*", "Flexiones con palmada": "flexion-plio", "Balón por encima de la cabeza": "balon-cabeza", "Salto vertical con brazos": "salto-vertical", "Ritmo al que puedes hablar": "bici", "Correr suave o andar en cuesta": "correr", "Calentar trotando": "correr", "4 min fuerte + 3 min suave": "correr", "Vuelta a la calma": "correr", "Calentar suave": "airbike*", "10 s a tope + 50 s suave": "airbike*", "10 s de sprawls a tope + 50 s andando": "sprawl*", "Gato-vaca": "gato", "Cambios de 90/90": "90-90*", "Sentadilla cosaca": "cosaca*", "Giros torácicos a cuatro patas": "giros*", "Puente de hombros": "puente", "90/90 inclinado hacia delante": "90-90-inclinado*", "Rana": "rana*", "Paloma": "paloma*", "Sentadilla profunda": "sent-profunda*", "Isquios tumbado con cinturón": "isquios", "Flexor de cadera en la pared": "flexor-pared*", "Mariposa": "mariposa*", "Torsión tumbado": "torsion*", "Dorsal colgado o en un marco": "colgarse", "Pecho en el marco de la puerta": "pecho-marco*", "Enhebrar la aguja": "aguja*", "Muñecas en el suelo": "munecas"};
+function fotos(n){ var k=IMG[n]; if(!k) return []; return k.slice(-1)==='*'?['img/ej/'+k.slice(0,-1)+'.svg']:['img/ej/'+k+'-1.jpg','img/ej/'+k+'-2.jpg']; }
 var POR={}; ENTRENOS.forEach(function(e){ POR[e.id]=e; });
 
 /* ---------- estado (en este dispositivo; en el artifact, además en tu espacio privado) ---------- */
@@ -156,8 +156,9 @@ function detalle(E){
     [[sumaRon(E.id,lunes()),'esta semana'],[sumaRon(E.id),'en total']].forEach(function(x){ var q=el('div'); q.appendChild(el('b','',String(x[0]))); q.appendChild(el('span','',x[1])); c.appendChild(q); }); det.appendChild(c); }
   var ol=el('ol','fej'), total=0, hechas=0;
   E.ej.forEach(function(e0,i){
-    var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc,ron:e0.ron},e0.casa):e0, k=i+(alt&&!e0.ron?'c':''), li=el('li',e.kg&&!alt?'k':e.ron?'ron':''); if(e.ron) e=Object.assign({},e,{s:Math.max.apply(null,[e.s].concat(marcados(E)))}); total+=e.s;
-    var inf=el('div','fin'); inf.appendChild(el('b','',e.n)); var l2=el('span','fpr'); l2.appendChild(el('strong','',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e))); if(e.nota) l2.appendChild(document.createTextNode(' · '+e.nota)); inf.appendChild(l2); li.appendChild(inf);
+    var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc,ron:e0.ron},e0.casa):e0, k=i+(alt&&!e0.ron?'c':''), li=el('li',e.ron?'ron':e.s>1||(e.kg&&!alt)?'k':''); if(e.ron) e=Object.assign({},e,{s:Math.max.apply(null,[e.s].concat(marcados(E)))}); total+=e.s;
+    var inf=el('div','fin'); inf.appendChild(el('b','',e.n)); var l2=el('span','fpr'); l2.appendChild(el('strong','',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e))); if(e.nota) l2.appendChild(document.createTextNode(' · '+e.nota)); inf.appendChild(l2); var fo=fotos(e.n); if(fo.length){ var th=el('button','fth'), im=el('img'); th.type='button'; th.setAttribute('aria-label','Ver cómo se hace: '+e.n); im.alt=''; im.loading='lazy'; im.width=84; im.height=60; im.src=fo[fo.length-1]; th.appendChild(im); th.onclick=function(){ ver(e,fo,th); }; li.appendChild(th); }
+    li.appendChild(inf);
     var act=el('div','fac');
     if(e.kg&&!alt){ var u=ultKg(E.id,e0.n), lb=el('label','fpeso'), inp=el('input','fkg'); inp.type='text'; inp.inputMode='decimal'; inp.id='kg-'+E.id+'-'+i; inp.maxLength=6; inp.placeholder=u?String(u.kg).replace('.',','):'–'; inp.value=String(h.kg[e0.n]||'').replace('.',','); inp.setAttribute('aria-label','Peso en kilos de '+e0.n);
       inp.oninput=function(){ h.kg[e0.n]=inp.value.replace(/[^0-9.,]/g,'').replace(',','.'); h.at=Date.now(); save(); }; inp.onblur=function(){ if(pendiente) setTimeout(pinta,0); };
@@ -174,6 +175,11 @@ function detalle(E){
   var u2=ultimo(E.id); if(u2&&Date.now()-u2.at<18*36e5&&!hechas){ var un=el('button','btn ghost','Deshacer el último'); un.type='button'; un.onclick=function(){ borra(u2); }; pie.appendChild(un); }
   det.appendChild(pie);
 }
+/* ---------- ver el ejercicio en grande ---------- */
+var dlg=el('dialog','fver'); document.body.appendChild(dlg);
+function ver(e,fo,desde){ dlg.textContent=''; var h=el('div','fvh'); h.appendChild(el('h3','',e.n)); var x=el('button','icon plx','✕'); x.type='button'; x.setAttribute('aria-label','Cerrar'); x.onclick=function(){ dlg.close(); }; h.appendChild(x); dlg.appendChild(h);
+  var g=el('div','fvi'+(fo.length>1?' dos':'')); fo.forEach(function(s,i){ var f=el('figure'), m=el('img'); m.src=s; m.alt=e.n+(fo.length>1?(i?', posición final':', posición inicial'):''); f.appendChild(m); if(fo.length>1) f.appendChild(el('figcaption','',i?'2. Final':'1. Inicio')); g.appendChild(f); }); dlg.appendChild(g);
+  var p=el('p'); p.appendChild(el('strong','',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e))); if(e.nota) p.appendChild(document.createTextNode(' · '+e.nota)); dlg.appendChild(p); dlg.onclick=function(q){ if(q.target===dlg) dlg.close(); }; dlg.onclose=function(){ if(desde.isConnected) desde.focus({preventScroll:true}); }; dlg.showModal(); }
 function termina(E,casa){ var h=curso(E.id), kg={}; if(!casa) for(var n in h.kg) if(h.kg[n]) kg[n]=h.kg[n]; var at=Date.now(), l={k:at.toString(36)+Math.random().toString(36).slice(2,6),id:E.id,at:at,casa:!!casa,kg:kg}, fr=filaRon(E), tocado=Object.keys(h.ok).length; if(fr>=0) l.ron=tocado?marcados(E).length:E.ej[fr].s;
   st.log.push(l); if(st.log.length>600) st.log=st.log.slice(-600); delete st.hoy[E.id]; save(); subir(l); para(); pinta(); var B=BLOQUES[E.b]; toast(E.t+' hecho'+(l.ron?': '+l.ron+' intervalos':'')+'. '+B.t+': '+semana(E.b)+' de '+B.meta+' esta semana'); }
 function borra(l){ st.log=st.log.filter(function(x){ return x!==l&&x.k!==l.k; }); save(); if(nube) nube.doc('fis-'+l.k).delete().catch(function(){}); pinta(); toast('Entreno quitado'); }

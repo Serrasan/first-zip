@@ -403,7 +403,7 @@ nav.tabs::-webkit-scrollbar{display:none}
   .brand,.brand .txt{flex:none}
   header.top .count{display:none}
   header.top::after{height:10px;background-size:10px 10px}
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr 1.55fr 1fr 1fr;gap:0;overflow:visible;background:rgb(246 244 233 / .97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 18px rgb(46 66 111 / .08)}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;overflow:visible;background:rgb(246 244 233 / .97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 18px rgb(46 66 111 / .08)}
   nav.tabs a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 2px;font-size:10.5px;letter-spacing:.02em;min-width:0;border-bottom:0;text-align:center}
   nav.tabs a[aria-current="page"]{color:var(--gold)}
   .tabind{top:0;bottom:auto;height:3px}
@@ -477,7 +477,7 @@ nav.tabs::-webkit-scrollbar{display:none}
       </div>
     </div>
     <div class="headright">
-      <nav class="tabs" id="tabs"><span class="tabind" id="tabind" aria-hidden="true"></span><a href="#inicio" data-v="inicio">Inicio</a><a href="#videos" data-v="videos">Vídeos</a><a href="#competiciones" data-v="competiciones">Competiciones</a><a href="#fisico" data-v="fisico">Físico</a><a href="#timer" data-v="timer">Timer</a></nav>
+      <nav class="tabs" id="tabs"><span class="tabind" id="tabind" aria-hidden="true"></span><a href="#inicio" data-v="inicio"><svg class="tico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a><a href="#videos" data-v="videos"><svg class="tico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Vídeos</a><a href="#competiciones" data-v="competiciones" aria-label="Competiciones"><svg class="tico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.5 5 4 5M16 6h4c0 3-1.5 5-4 5M12 14v4M8 20h8"/></svg><span class="lpc">Competiciones</span><span class="lmv">Torneos</span></a><a href="#fisico" data-v="fisico"><svg class="tico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/></svg>Físico</a><a href="#timer" data-v="timer"><svg class="tico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Timer</a></nav>
       <span class="count" id="count">Cargando vídeos…</span>
       <button class="btn" id="addBtn" hidden>+ Añadir vídeo</button>
     </div>

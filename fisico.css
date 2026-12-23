@@ -43,6 +43,15 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
 .fkg{width:68px;height:44px;text-align:center;font:600 17px var(--f-body);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:3px}
 .fkg::placeholder{color:#8b90a3;font-weight:400}
 .fult{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+/* imagen de cada ejercicio */
+.fth{flex:none;width:96px;height:66px;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f6f4e9;cursor:zoom-in}
+.fth img{display:block;width:100%;height:100%;object-fit:cover}.fth:hover{border-color:var(--ink)}.fth:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.fej li>.fin{margin-right:auto}
+.fver{border:0;border-radius:8px;padding:16px;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgb(20 28 55 / .45)}
+.fver::backdrop{background:rgb(30 40 70 / .7)}
+.fvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.fvh h3{margin:0;font:800 23px/1.15 var(--f-display)}
+.fvi{display:grid;gap:10px}.fvi.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.fvi figure{margin:0}.fvi img{display:block;width:100%;border-radius:4px;border:1px solid var(--line)}.fvi:not(.dos) img{max-height:56vh;object-fit:contain;background:#f6f4e9}
+.fvi figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}.fver p{margin:12px 0 0;font-size:15px}
 /* contador de intervalos */
 .fcont{display:flex;align-items:flex-end;gap:12px 28px;flex-wrap:wrap}
 .fcont>div{display:flex;align-items:baseline;gap:7px}.fcont b{font:900 24px/1 var(--f-display);font-variant-numeric:tabular-nums}.fcont span{font-size:14px;color:var(--muted)}
@@ -66,6 +75,42 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
   section.fisico .wrap{padding-block:18px 32px;gap:14px}
   .fbs{gap:8px}.fb{padding:11px 11px 0;gap:0 9px}.fb svg{width:24px;height:24px}.fb b{font-size:16px}.fb span{font-size:12px}.fbelt{height:11px;margin:9px -11px 0}
   .fdet{padding:14px}.fdt h3{font-size:24px}.fseg{width:100%}.fseg .segb{flex:1}
-  .fej li{flex-wrap:nowrap}.fej li.k,.fej li.ron{flex-wrap:wrap}.fcont .fhoy{flex-basis:100%}.ron .fin{flex-basis:100%}.ron .fac{width:100%;grid-template-columns:1fr}.ron .fss{grid-column:1;max-width:none;justify-content:flex-start}.fin{flex:1 1 0}.k .fin{flex-basis:100%}.k .fac{width:100%;grid-template-columns:auto 1fr}.fss{flex-wrap:wrap}.fss{justify-content:flex-end}.fbig{flex:1 1 100%}
+  .fej li{flex-wrap:nowrap;gap:10px 12px}.fej li.k,.fej li.ron{flex-wrap:wrap}.fth{width:78px;height:58px}.fcont .fhoy{flex-basis:100%}.ron .fin{flex-basis:0}.ron .fac{width:100%;grid-template-columns:1fr}.ron .fss{grid-column:1;max-width:none;justify-content:flex-start}.fin{flex:1 1 0}.k .fin{flex-basis:0}.k .fac{width:100%;grid-template-columns:auto 1fr}.fss{flex-wrap:wrap}.fss{justify-content:flex-end}.fbig{flex:1 1 100%}
   .fcta{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ===== Móvil: dedos, lectura y barra de abajo (el PC no cambia) ===== */
+.tico,.lmv{display:none}
+@media (max-width:640px){
+  .lpc{display:none}.lmv{display:inline}
+  nav.tabs a{flex-direction:column;gap:3px;min-height:60px;font-size:11.5px;letter-spacing:0;text-transform:none}
+  .tico{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  nav.tabs a[aria-current="page"]{color:var(--gold-ink)}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .fcta{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  /* 16 px evita que el iPhone haga zoom al escribir */
+  input:not([type=checkbox]):not([type=file]),select,textarea,select.sel,.search{font-size:16px}
+  .search{min-height:46px}select.sel{min-height:44px}
+  .tgl,.segb,.gcalbtn,.cact .reg,.cact .cal,.btn,.icon.calnav{min-height:44px}
+  .tgl{font-size:12.5px}.fseg .segb{min-height:44px}
+  .ctools .seg{display:flex;width:100%}.ctools .segb{flex:1}
+  .gcalbtn{width:100%;justify-content:center}
+  .chips,.cfilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;max-width:none}
+  .chips::-webkit-scrollbar,.cfilters::-webkit-scrollbar{display:none}
+  .cfilters{width:calc(100% + 32px)}
+  .chip{flex:none;min-height:40px;padding:0 15px;font-size:12.5px;letter-spacing:.04em}
+  .tseg{gap:7px}.tseg .chip{min-width:46px;padding:0 11px;justify-content:center;text-align:center}
+  .fvi.dos{grid-template-columns:minmax(0,1fr)}.fvi.dos img{max-height:31dvh;object-fit:cover}
+  .cact a{display:flex;align-items:center;justify-content:center}
+  .tstep .icon{width:48px;height:48px}.tbtns .btn{min-height:48px;min-width:52px}
+  .tfield>span,.cdl{font-size:12px}
+  .more{padding:12px 0 12px 12px}
+  .play{min-height:44px;font-size:13px}
+  .meta,.hvid .meta{font-size:11.5px;letter-spacing:.01em}.tag{font-size:12px}.author{font-size:13px}
+  .comp .mine .mb{min-height:40px;min-width:44px;font-size:13px}
+  /* favorito y visto: abajo de la portada, para no tapar el título */
+  section.videos .card{container-type:inline-size}
+  section.videos .card .mine{top:calc(125cqw - 48px);right:6px}
+  section.videos .card .mb{width:42px;height:42px;min-width:42px;font-size:16px;box-shadow:0 2px 8px rgb(20 30 60 / .35)}
+  .plx{width:44px;height:44px}
 }
