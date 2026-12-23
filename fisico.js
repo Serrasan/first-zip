@@ -1,7 +1,8 @@
 /* First Sip · Físico: entrenos fijos en 4 bloques (pesas, pliometría, cardio y movilidad).
    Para cambiar un entreno, edita ENTRENOS. Cada ejercicio:
    n: nombre · s: series · r: repeticiones o distancia · seg: segundos (abre cuenta atrás) · lado: por lado
-   kg: se apunta el peso · nota: detalle técnico · casa: alternativa sin gimnasio · desc: descanso en segundos */
+   kg: se apunta el peso · nota: detalle técnico · casa: alternativa sin gimnasio · desc: descanso en segundos
+   ron: 1 si son intervalos que se cuentan uno a uno (s = cuántos) */
 (function(){
 'use strict';
 var root=document.getElementById('view-fisico'); if(!root) return;
@@ -59,14 +60,14 @@ var ENTRENOS=[
     {n:'Ritmo al que puedes hablar',s:1,r:'30–45 min',nota:'Bici, elíptica, remo o andar en cuesta',casa:{n:'Correr suave o andar en cuesta',r:'30–45 min'}}]},
   {id:'intervalos',b:'cardio',t:'Intervalos corriendo',min:45,foco:'Techo de gas. Una vez por semana',timer:[240,180,5,300,300],ej:[
     {n:'Calentar trotando',s:1,r:'5 min'},
-    {n:'4 min fuerte + 3 min suave',s:1,r:'5 rondas',nota:'Que la última salga igual que la primera'},
+    {n:'4 min fuerte + 3 min suave',ron:1,s:5,r:'5 rondas',nota:'Que la última salga igual que la primera'},
     {n:'Vuelta a la calma',s:1,r:'5 min',nota:'Trote muy suave o andando'}]},
   {id:'airbike',b:'cardio',t:'Airbike 10/50',min:15,foco:'Explosividad y recuperar rápido',timer:[10,50,10,300,0],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
-    {n:'10 s a tope + 50 s suave',s:1,r:'10 rondas',nota:'Airbike. Sal explosivo y sigue pedaleando en los 50 s',casa:{n:'10 s de sprawls a tope + 50 s andando',r:'10 rondas'}}]},
+    {n:'10 s a tope + 50 s suave',ron:1,s:10,r:'10 rondas',nota:'Airbike. Sal explosivo y sigue pedaleando en los 50 s',casa:{n:'10 s de sprawls a tope + 50 s andando',r:'10 rondas'}}]},
   {id:'final',b:'cardio',t:'Últimos 30 segundos',min:20,foco:'Rematar cuando ya no queda nada',ejemplo:1,timer:[30,90,8],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
-    {n:'30 s a tope + 1 min 30 s suave',s:1,r:'8 rondas',nota:'Bici de aire, remo o cuesta',casa:{n:'30 s de sprawls + 1 min 30 s andando',r:'8 rondas'}}]},
+    {n:'30 s a tope + 1 min 30 s suave',ron:1,s:8,r:'8 rondas',nota:'Bici de aire, remo o cuesta',casa:{n:'30 s de sprawls + 1 min 30 s andando',r:'8 rondas'}}]},
 
   {id:'movi-antes',b:'movi',t:'Antes del tatami',min:8,foco:'Calienta sin estirar en frío',ejemplo:1,ej:[
     {n:'Gato-vaca',s:1,r:'10'},
@@ -106,13 +107,17 @@ var nube=null;
     var out=st.log.filter(function(l){ return idsN[l.k]||!l.sub; }); Object.keys(idsN).forEach(function(k){ if(!loc[k]) out.push(Object.assign({},idsN[k],{k:k,sub:1})); });
     out.sort(function(a,b){ return a.at-b.at; }); st.log=out; save(); pinta(); },function(){ nube=null; });
 }catch(e){ nube=null; } })();
-function subir(l){ if(!nube) return; nube.doc('fis-'+l.k).set({id:l.id,at:l.at,casa:!!l.casa,kg:l.kg||{}}).then(function(){ l.sub=1; save(); }).catch(function(){}); }
+function subir(l){ if(!nube) return; nube.doc('fis-'+l.k).set({id:l.id,at:l.at,casa:!!l.casa,kg:l.kg||{},ron:+l.ron||0}).then(function(){ l.sub=1; save(); }).catch(function(){}); }
 
 function lunes(){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-(d.getDay()+6)%7); return d.getTime(); }
 function semana(b){ var l=lunes(); return st.log.filter(function(x){ return x.at>=l&&POR[x.id]&&POR[x.id].b===b; }).length; }
 function ultimo(id){ for(var i=st.log.length-1;i>=0;i--) if(st.log[i].id===id) return st.log[i]; return null; }
 function ultKg(id,n){ for(var i=st.log.length-1;i>=0;i--){ var l=st.log[i]; if(l.id===id&&l.kg&&l.kg[n]!=null&&l.kg[n]!=='') return {kg:l.kg[n],at:l.at}; } return null; }
 function hace(at){ var a=new Date(at),b=new Date(); a.setHours(0,0,0,0); b.setHours(0,0,0,0); var d=Math.round((b-a)/864e5); return d<=0?'hoy':d===1?'ayer':d<14?'hace '+d+' días':'hace '+Math.round(d/7)+' semanas'; }
+// intervalos
+function filaRon(E){ for(var i=0;i<E.ej.length;i++) if(E.ej[i].ron) return i; return -1; }
+function marcados(E){ var i=filaRon(E), h=curso(E.id), a=[]; if(i<0) return a; Object.keys(h.ok).forEach(function(k){ var p=k.split('.'); if(p[0]===String(i)) a.push(+p[1]+1); }); return a; }
+function sumaRon(id,desde){ return st.log.reduce(function(t,l){ return t+((!id||l.id===id)&&l.at>=(desde||0)?(+l.ron||0):0); },0); }
 function curso(id){ var h=st.hoy[id]; if(!h||Date.now()-h.at>18*36e5) h=st.hoy[id]={at:Date.now(),ok:{},kg:{}}; return h; }
 
 /* ---------- pintar ---------- */
@@ -147,16 +152,18 @@ function detalle(E){
   det.appendChild(top);
   if(E.antes){ var P=POR[E.antes], q=el('button','fantes'); q.type='button'; q.innerHTML=svg(BLOQUES.plio.ico); q.appendChild(el('span','','Antes: pliometría, '+P.t.toLowerCase()+' ('+P.min+' min)')); q.appendChild(el('b','','Abrir')); q.onclick=function(){ st.b='plio'; st.sel.plio=P.id; save(); pinta(); root.scrollIntoView(); }; det.appendChild(q); }
   if(E.timer){ var t=el('button','btn ftimer'); t.type='button'; t.textContent='Abrir en el timer'; t.onclick=function(){ alTimer(E); }; det.appendChild(t); }
+  if(filaRon(E)>=0){ var m=marcados(E).length, N=E.ej[filaRon(E)].s, c=el('div','fcont'), c1=el('div','fhoy'); c1.appendChild(el('b','',String(m))); c1.appendChild(el('span','','de '+N+' intervalos')); c.appendChild(c1);
+    [[sumaRon(E.id,lunes()),'esta semana'],[sumaRon(E.id),'en total']].forEach(function(x){ var q=el('div'); q.appendChild(el('b','',String(x[0]))); q.appendChild(el('span','',x[1])); c.appendChild(q); }); det.appendChild(c); }
   var ol=el('ol','fej'), total=0, hechas=0;
   E.ej.forEach(function(e0,i){
-    var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc},e0.casa):e0, k=i+(alt?'c':''), li=el('li',e.kg&&!alt?'k':''); total+=e.s;
-    var inf=el('div','fin'); inf.appendChild(el('b','',e.n)); var l2=el('span','fpr'); l2.appendChild(el('strong','',(e.s>1?e.s+' × ':'')+txt(e))); if(e.nota) l2.appendChild(document.createTextNode(' · '+e.nota)); inf.appendChild(l2); li.appendChild(inf);
+    var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc,ron:e0.ron},e0.casa):e0, k=i+(alt&&!e0.ron?'c':''), li=el('li',e.kg&&!alt?'k':e.ron?'ron':''); if(e.ron) e=Object.assign({},e,{s:Math.max.apply(null,[e.s].concat(marcados(E)))}); total+=e.s;
+    var inf=el('div','fin'); inf.appendChild(el('b','',e.n)); var l2=el('span','fpr'); l2.appendChild(el('strong','',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e))); if(e.nota) l2.appendChild(document.createTextNode(' · '+e.nota)); inf.appendChild(l2); li.appendChild(inf);
     var act=el('div','fac');
     if(e.kg&&!alt){ var u=ultKg(E.id,e0.n), lb=el('label','fpeso'), inp=el('input','fkg'); inp.type='text'; inp.inputMode='decimal'; inp.id='kg-'+E.id+'-'+i; inp.maxLength=6; inp.placeholder=u?String(u.kg).replace('.',','):'–'; inp.value=String(h.kg[e0.n]||'').replace('.',','); inp.setAttribute('aria-label','Peso en kilos de '+e0.n);
       inp.oninput=function(){ h.kg[e0.n]=inp.value.replace(/[^0-9.,]/g,'').replace(',','.'); h.at=Date.now(); save(); }; inp.onblur=function(){ if(pendiente) setTimeout(pinta,0); };
       lb.appendChild(inp); lb.appendChild(el('span','','kg')); act.appendChild(lb); if(u) act.appendChild(el('small','fult','Última: '+String(u.kg).replace('.',',')+' kg, '+hace(u.at))); }
     var ss=el('div','fss');
-    for(var j=0;j<e.s;j++) (function(j){ var id=k+'.'+j, on=!!h.ok[id]; if(on) hechas++; var s=el('button','fs',on?'✓':(e.s>1?String(j+1):'')); s.type='button'; s.setAttribute('aria-pressed',String(on)); s.setAttribute('aria-label',e.n+', '+(e.s>1?'serie '+(j+1):'hecho'));
+    for(var j=0;j<e.s;j++) (function(j){ var id=k+'.'+j, on=!!h.ok[id]; if(on) hechas++; var s=el('button','fs',on?'✓':(e.s>1?String(j+1):'')); s.type='button'; s.setAttribute('aria-pressed',String(on)); s.setAttribute('aria-label',e.n+', '+(e.ron?'intervalo '+(j+1):e.s>1?'serie '+(j+1):'hecho'));
       s.onclick=function(){ var v=!h.ok[id]; if(v) h.ok[id]=1; else delete h.ok[id]; h.at=Date.now(); save(); if(v){ if(e.seg) aguanta(e); else if(e.desc) cuenta(e.desc,'Descanso'); } pinta(); var y=det.querySelector('[data-s="'+id+'"]'); if(y) y.focus({preventScroll:true}); }; s.dataset.s=id; ss.appendChild(s); })(j);
     act.appendChild(ss); li.appendChild(act); ol.appendChild(li); });
   det.appendChild(ol);
@@ -167,8 +174,8 @@ function detalle(E){
   var u2=ultimo(E.id); if(u2&&Date.now()-u2.at<18*36e5&&!hechas){ var un=el('button','btn ghost','Deshacer el último'); un.type='button'; un.onclick=function(){ borra(u2); }; pie.appendChild(un); }
   det.appendChild(pie);
 }
-function termina(E,casa){ var h=curso(E.id), kg={}; if(!casa) for(var n in h.kg) if(h.kg[n]) kg[n]=h.kg[n]; var at=Date.now(), l={k:at.toString(36)+Math.random().toString(36).slice(2,6),id:E.id,at:at,casa:!!casa,kg:kg};
-  st.log.push(l); if(st.log.length>600) st.log=st.log.slice(-600); delete st.hoy[E.id]; save(); subir(l); para(); pinta(); var B=BLOQUES[E.b]; toast(E.t+' hecho. '+B.t+': '+semana(E.b)+' de '+B.meta+' esta semana'); }
+function termina(E,casa){ var h=curso(E.id), kg={}; if(!casa) for(var n in h.kg) if(h.kg[n]) kg[n]=h.kg[n]; var at=Date.now(), l={k:at.toString(36)+Math.random().toString(36).slice(2,6),id:E.id,at:at,casa:!!casa,kg:kg}, fr=filaRon(E), tocado=Object.keys(h.ok).length; if(fr>=0) l.ron=tocado?marcados(E).length:E.ej[fr].s;
+  st.log.push(l); if(st.log.length>600) st.log=st.log.slice(-600); delete st.hoy[E.id]; save(); subir(l); para(); pinta(); var B=BLOQUES[E.b]; toast(E.t+' hecho'+(l.ron?': '+l.ron+' intervalos':'')+'. '+B.t+': '+semana(E.b)+' de '+B.meta+' esta semana'); }
 function borra(l){ st.log=st.log.filter(function(x){ return x!==l&&x.k!==l.k; }); save(); if(nube) nube.doc('fis-'+l.k).delete().catch(function(){}); pinta(); toast('Entreno quitado'); }
 
 /* ---------- cuenta atrás de descansos y estiramientos ---------- */
@@ -183,7 +190,17 @@ barra.querySelector('button').onclick=function(){ if(!cd) return; var s=cd.sig; 
 
 /* ---------- pasar un cardio al timer de rounds ---------- */
 function alTimer(E){ if(T.run){ toast('El timer ya está en marcha'); location.hash='timer'; return; }
-  T.work=E.timer[0]; T.rest=E.timer[1]; T.rounds=E.timer[2]; T.warm=E.timer[3]||0; T.cool=E.timer[4]||0; T.phase='idle'; T.round=1; tSeg('tsWork',WORKS,'work'); tSeg('tsRest',RESTS,'rest'); tPaint(); location.hash='timer'; toast(E.t+' listo: dale a Empezar'); }
+  T.work=E.timer[0]; T.rest=E.timer[1]; T.rounds=E.timer[2]; T.warm=E.timer[3]||0; T.cool=E.timer[4]||0; T.src=E.id; T.done=[]; T.phase='idle'; T.round=1; tSeg('tsWork',WORKS,'work'); tSeg('tsRest',RESTS,'rest'); tPaint(); location.hash='timer'; toast(E.t+' listo: dale a Empezar'); }
+
+// el timer avisa de cada tramo completado (no de los saltados) y aquí se marca solo
+window.fisicoTimer=function(fase,ronda){ var E=POR[T.src]; if(!E) return; var h=curso(E.id), i=filaRon(E); h.at=Date.now();
+  if(fase==='start') h.ok={};
+  else if(fase==='prep'&&T.warm) h.ok['0.0']=1;
+  else if(fase==='work') h.ok[(i<0?0:i)+'.'+(i<0?0:ronda-1)]=1;
+  else if(fase==='cool') h.ok[(E.ej.length-1)+'.0']=1;
+  save();
+  var acaba=fase==='done'||fase==='cool'||(fase==='work'&&ronda>=T.rounds&&!T.cool);
+  if(acaba){ if(i<0?h.ok['0.0']:marcados(E).length) termina(E,!!st.casa&&E.ej.some(function(e){ return e.casa; })); else { delete st.hoy[E.id]; save(); } } };
 
 addEventListener('hashchange',function(){ if(location.hash==='#fisico') pinta(); });
 pinta();

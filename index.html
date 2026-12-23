@@ -577,6 +577,7 @@ nav.tabs::-webkit-scrollbar{display:none}
       <div class="tstate" id="tState">Listo</div>
       <div class="ttime" id="tTime">5:00</div>
       <div class="tround" id="tRound">Round 1 de 5</div>
+      <div class="tdots" id="tDots" role="img"></div>
       <div class="tbar"><i id="tBar"></i></div>
       <div class="tbtns">
         <button type="button" class="btn tbig" id="tStart">Empezar</button>
@@ -1129,7 +1130,7 @@ $("player").addEventListener("click",e=>{ if(e.target.id==="player") closePlayer
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("player").hidden) closePlayer(); });
 
 // ===== Timer de rounds =====
-const T={warm:0, cool:0, work:ME.tw||300, rest:ME.tr||60, rounds:ME.tn||5, warn:ME.tx!==false, phase:"idle", round:1, left:0, end:0, run:false, iv:null, lock:null, warned:false};
+const T={done:[], src:null, warm:0, cool:0, work:ME.tw||300, rest:ME.tr||60, rounds:ME.tn||5, warn:ME.tx!==false, phase:"idle", round:1, left:0, end:0, run:false, iv:null, lock:null, warned:false};
 const WORKS=[[120,"2'"],[180,"3'"],[300,"5'"],[360,"6'"],[420,"7'"],[480,"8'"],[600,"10'"]], RESTS=[[0,"Sin"],[30,"30\""],[60,"1'"],[90,"1'30"],[120,"2'"]];
 let actx=null;
 function beep(freq,dur,times=1,gap=.18){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const t0=actx.currentTime+.02;
@@ -1138,7 +1139,7 @@ function beep(freq,dur,times=1,gap=.18){ try{ actx=actx||new (window.AudioContex
 const fmt=s=>{s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 function tSeg(id,opts,key){ const box=$(id); box.textContent="";
   for(const [v,n] of opts){ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=n; b.setAttribute("aria-pressed",String(T[key]===v));
-    b.onclick=()=>{ T.warm=T.cool=0; T[key]=v; ME[key==="work"?"tw":"tr"]=v; saveMe(); tSeg(id,opts,key); if(T.phase==="idle") tPaint(); }; box.appendChild(b); } }
+    b.onclick=()=>{ T.warm=T.cool=0; T.src=null; T[key]=v; ME[key==="work"?"tw":"tr"]=v; saveMe(); tSeg(id,opts,key); if(T.phase==="idle") tPaint(); }; box.appendChild(b); } }
 function tPaint(){
   const g=T.warm||T.cool, st={idle:"Listo",prep:T.warm?"Calentar":"Preparados",work:g?"¡Fuerte!":"¡Lucha!",rest:g?"Suave":"Descanso",cool:"Vuelta a la calma",done:"Terminado"}[T.phase];
   const left=T.phase==="idle"?T.work:T.left;
@@ -1149,9 +1150,13 @@ function tPaint(){
   $("tBar").style.width=(T.phase==="idle"||T.phase==="done"?0:(1-T.left/total)*100)+"%";
   $("tStart").textContent=T.run?"Pausa":(T.phase==="idle"||T.phase==="done"?"Empezar":"Seguir");
   $("tRn").textContent=T.rounds;
+  const dk=T.rounds+"|"+T.done.join()+"|"+T.phase+T.round; if(T._dk!==dk){ T._dk=dk; const D=$("tDots"); D.hidden=T.rounds<2; D.textContent=""; D.setAttribute("aria-label",`${T.done.length} de ${T.rounds} completados`);
+    for(let i=1;i<=T.rounds;i++){ const s=document.createElement("i"); s.className=T.done.includes(i)?"on":(T.phase==="work"&&T.round===i?"now":""); D.appendChild(s); }
+    const n=document.createElement("b"); n.textContent=T.done.length+" hecho"+(T.done.length===1?"":"s"); D.appendChild(n); }
 }
 function tGo(phase,secs){ T.phase=phase; T.left=secs; T.end=Date.now()+secs*1000; T.warned=false; }
-function tNext(){
+function tNext(saltado){
+  if(!saltado){ if(T.phase==="work") T.done.push(T.round); if(T.src&&window.fisicoTimer) fisicoTimer(T.phase,T.round); }
   if(T.phase==="cool"){ T.phase="done"; T.run=false; clearInterval(T.iv); beep(660,.5,3); relLock(); }
   else if(T.phase==="rest"&&T.cool&&T.round>=T.rounds){ tGo("cool",T.cool); beep(660,.5,2); }
   else if(T.phase==="prep"){ tGo("work",T.work); beep(880,.6); }
@@ -1169,12 +1174,12 @@ function relLock(){ try{ T.lock&&T.lock.release(); }catch(e){} T.lock=null; }
 $("tStart").onclick=()=>{
   if(T.run){ T.run=false; clearInterval(T.iv); relLock(); tPaint(); return; }
   beep(1,.01);
-  if(T.phase==="idle"||T.phase==="done"){ T.round=1; tGo("prep",T.warm||10); }
+  if(T.phase==="idle"||T.phase==="done"){ T.round=1; T.done=[]; if(T.src&&window.fisicoTimer) fisicoTimer("start"); tGo("prep",T.warm||10); }
   else T.end=Date.now()+T.left*1000;
   T.run=true; clearInterval(T.iv); T.iv=setInterval(tTick,200); getLock(); tPaint();
 };
-$("tSkip").onclick=()=>{ if(T.phase==="idle"||T.phase==="done") return; T.end=Date.now(); T.left=0; tNext(); if(T.run) T.end=Date.now()+T.left*1000; };
-$("tReset").onclick=()=>{ T.run=false; clearInterval(T.iv); relLock(); T.phase="idle"; T.round=1; tPaint(); };
+$("tSkip").onclick=()=>{ if(T.phase==="idle"||T.phase==="done") return; T.end=Date.now(); T.left=0; tNext(true); if(T.phase==="done"&&T.src&&window.fisicoTimer) fisicoTimer("done"); if(T.run) T.end=Date.now()+T.left*1000; };
+$("tReset").onclick=()=>{ T.run=false; clearInterval(T.iv); relLock(); T.phase="idle"; T.round=1; T.done=[]; tPaint(); };
 $("tRm").onclick=()=>{ T.rounds=Math.max(1,T.rounds-1); ME.tn=T.rounds; saveMe(); tPaint(); };
 $("tRp").onclick=()=>{ T.rounds=Math.min(30,T.rounds+1); ME.tn=T.rounds; saveMe(); tPaint(); };
 $("tWarn").checked=T.warn; $("tWarn").onchange=()=>{ T.warn=$("tWarn").checked; ME.tx=T.warn; saveMe(); };
