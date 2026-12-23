@@ -57,9 +57,10 @@ var ENTRENOS=[
 
   {id:'zona2',b:'cardio',t:'Zona 2',min:45,foco:'Base de gas para recuperar entre rondas',timer:[2700,0,1],ej:[
     {n:'Ritmo al que puedes hablar',s:1,r:'30–45 min',nota:'Bici, elíptica, remo o andar en cuesta',casa:{n:'Correr suave o andar en cuesta',r:'30–45 min'}}]},
-  {id:'intervalos',b:'cardio',t:'Intervalos 1 × 1',min:20,foco:'Techo de gas. Una vez por semana',timer:[60,60,8],ej:[
-    {n:'Calentar suave',s:1,r:'5 min'},
-    {n:'1 min fuerte + 1 min suave',s:1,r:'6–8 rondas',nota:'Bici o remo. Que la última salga igual que la primera',casa:{n:'1 min de comba o sprawls + 1 min andando',r:'6–8 rondas'}}]},
+  {id:'intervalos',b:'cardio',t:'Intervalos corriendo',min:45,foco:'Techo de gas. Una vez por semana',timer:[240,180,5,300,300],ej:[
+    {n:'Calentar trotando',s:1,r:'5 min'},
+    {n:'4 min fuerte + 3 min suave',s:1,r:'5 rondas',nota:'Que la última salga igual que la primera'},
+    {n:'Vuelta a la calma',s:1,r:'5 min',nota:'Trote muy suave o andando'}]},
   {id:'combate',b:'cardio',t:'Ritmo de combate',min:35,foco:'Cuando se acerca una competición',ejemplo:1,timer:[300,60,5],ej:[
     {n:'Calentar suave',s:1,r:'5 min'},
     {n:'5 min de trabajo + 1 min de descanso',s:1,r:'5 rondas',nota:'Bici, remo o sparring: 4 min a ritmo y el último apretando'}]},
@@ -182,7 +183,7 @@ barra.querySelector('button').onclick=function(){ if(!cd) return; var s=cd.sig; 
 
 /* ---------- pasar un cardio al timer de rounds ---------- */
 function alTimer(E){ if(T.run){ toast('El timer ya está en marcha'); location.hash='timer'; return; }
-  T.work=E.timer[0]; T.rest=E.timer[1]; T.rounds=E.timer[2]; T.phase='idle'; T.round=1; tSeg('tsWork',WORKS,'work'); tSeg('tsRest',RESTS,'rest'); tPaint(); location.hash='timer'; toast(E.t+' listo: dale a Empezar'); }
+  T.work=E.timer[0]; T.rest=E.timer[1]; T.rounds=E.timer[2]; T.warm=E.timer[3]||0; T.cool=E.timer[4]||0; T.phase='idle'; T.round=1; tSeg('tsWork',WORKS,'work'); tSeg('tsRest',RESTS,'rest'); tPaint(); location.hash='timer'; toast(E.t+' listo: dale a Empezar'); }
 
 addEventListener('hashchange',function(){ if(location.hash==='#fisico') pinta(); });
 pinta();
