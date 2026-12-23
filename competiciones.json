@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:46:59.174Z",
+ "updated": "2026-12-23T12:26:03.754Z",
  "comps": [
   {
    "cat": "",
@@ -261,6 +261,42 @@
    "src": "smoothcomp"
   },
   {
+   "id": "sc-36883",
+   "name": "BCN CHALLENGE SPRING 2027",
+   "date": "2027-03-27",
+   "end": "2027-03-27",
+   "city": "Barcelona",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://smoothcomp.com/en/event/36883",
+   "posterUrl": "",
+   "src": "smoothcomp"
+  },
+  {
+   "id": "sc-37414",
+   "name": "All Stars BJJ España",
+   "date": "2027-03-28",
+   "end": "2027-03-28",
+   "city": "Madrid",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://smoothcomp.com/en/event/37414",
+   "posterUrl": "https://smoothcomp.com/pictures/t/11238832-43k8/all-stars-bjj-espana-2027.jpg",
+   "src": "smoothcomp"
+  },
+  {
    "id": "sc-36501",
    "name": "OPEN ARCHENA BJJ",
    "date": "2027-04-03",
@@ -350,6 +386,24 @@
    "src": "smoothcomp"
   },
   {
+   "id": "sc-37415",
+   "name": "All Stars BJJ Barcelona",
+   "date": "2027-05-08",
+   "end": "2027-05-08",
+   "city": "Barcelona",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://smoothcomp.com/en/event/37415",
+   "posterUrl": "https://smoothcomp.com/pictures/t/11238888-kax4/all-stars-bjj-barcelona-2027.jpg",
+   "src": "smoothcomp"
+  },
+  {
    "cat": "",
    "city": "Madrid",
    "country": "España",
@@ -368,6 +422,24 @@
    "src": "smoothcomp",
    "url": "https://smoothcomp.com/en/event/34939",
    "id": "sc-34939"
+  },
+  {
+   "id": "sc-37417",
+   "name": "All Stars BJJ Barça",
+   "date": "2027-10-23",
+   "end": "2027-10-23",
+   "city": "Barcelona",
+   "country": "España",
+   "org": "Smoothcomp",
+   "mods": [
+    "gi",
+    "nogi"
+   ],
+   "cat": "",
+   "deadline": "",
+   "url": "https://smoothcomp.com/en/event/37417",
+   "posterUrl": "https://smoothcomp.com/pictures/t/11238933-2r6y/all-stars-bjj-barca-2027.jpg",
+   "src": "smoothcomp"
   }
  ]
 }
