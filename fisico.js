@@ -16,6 +16,39 @@ var BLOQUES={
   movi:{t:'Movilidad',meta:3,ico:'<path d="M19 7a8 8 0 1 0 1 7M19.5 3v4.5H15"/>'}
 };
 var ENTRENOS=[
+  // Mis rutinas de Hevy, sin el cardio final. id = 'hv-' + id de la rutina: así enlazan con lo hecho en Hevy
+  {id:'hv-ab6677c9-5879-48d5-9507-ccf0d7e526d7',b:'pesas',t:'Dia 1 Pierna',min:60,foco:'Cadena posterior y cuello',hv:1,ej:[
+    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De tren superior'},
+    {n:'Sentadilla Búlgara',t:'B5D3A742',s:3,r:'4–8',lado:1,kg:1,desc:120},
+    {n:'Extensión de Espalda',t:'091737FA',s:2,r:'4–8',nota:'Superserie A1',kg:1,desc:90},
+    {n:'Flexo-extensión de columna Zercher',t:'f318c9dc-f0d1-48a1-bd31-61d9386227b5',s:2,r:'4–8',nota:'Superserie A2',kg:1,desc:60},
+    {n:'Peso Muerto Sumo',t:'D20D7BBE',s:2,r:'4–8',kg:1,desc:120},
+    {n:'Flexiones de Cuello Acostado',t:'31B8DA0F',s:3,r:'20–30',nota:'Superserie B1',kg:1,desc:60},
+    {n:'Extensión de Cuello Acostado',t:'D6A73CF2',s:3,r:'15',nota:'Superserie B2',kg:1,desc:60}]},
+  {id:'hv-074aaed8-ca97-4f63-ac63-62ddc228a7f4',b:'pesas',t:'Dia 1 Torso',min:60,foco:'Dominada, press a una mano y brazos',hv:1,ej:[
+    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De pierna'},
+    {n:'Dominada Supina',t:'023943F1',s:3,r:'4–8',nota:'Con lastre. Superserie A1',kg:1,desc:120},
+    {n:'Press unilateral arrodillado',t:'89c39258-3704-4f13-87cd-9a4505f698c0',s:3,r:'4–8',lado:1,nota:'Superserie A2',kg:1,desc:120},
+    {n:'Curl Zottman',t:'123EE239',s:3,r:'8–12',nota:'Superserie B1',kg:1,desc:90},
+    {n:'Press Francés',t:'68F8A292',s:3,r:'8–12',nota:'Superserie B2',kg:1,desc:90},
+    {n:'Pullover',t:'67280085',s:2,r:'4–8',nota:'Cada repetición, 3–5 s. Superserie C1',kg:1,desc:60},
+    {n:'Aperturas',t:'12017185',s:2,r:'4–8',nota:'Cada repetición, 3–5 s. Superserie C2',kg:1,desc:60}]},
+  {id:'hv-19fc7c0d-3373-4c36-ac2c-2b7a2abd6cf6',b:'pesas',t:'Dia 2 Pierna',min:60,foco:'Zercher, isquios, cuello y abdomen',hv:1,ej:[
+    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De tren superior'},
+    {n:'Sentadilla Zercher',t:'40C6A9FC',s:3,r:'4–8',nota:'Superserie A1',kg:1,desc:120},
+    {n:'Buenos Días',t:'4180C405',s:3,r:'4–8',nota:'Superserie A2',kg:1,desc:120},
+    {n:'Puente de cuello con rotación',t:'bf73b84a-511b-4a0f-8111-73bfe7aece83',s:2,r:'3–6',nota:'Superserie B1',kg:1,desc:60},
+    {n:'Curl de Piernas Acostado',t:'B8127AD1',s:2,r:'10–12',nota:'Superserie B2',kg:1,desc:60},
+    {n:'Flexiones de Cuello Acostado',t:'31B8DA0F',s:3,r:'20–30',nota:'Flexiones laterales. Superserie C1',kg:1,desc:60},
+    {n:'Levantamiento de Piernas en Barra',t:'F8356514',s:3,r:'8–12',nota:'Superserie C2',desc:60}]},
+  {id:'hv-4d967360-4f2a-4b66-9b8d-b0891630edf2',b:'pesas',t:'Torso 2',min:55,foco:'Banca, remo y brazos',hv:1,ej:[
+    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De pierna'},
+    {n:'Press de Banca',t:'79D0BB3A',s:3,r:'4–8',kg:1,desc:120},
+    {n:'Remo Inclinado',t:'55E6546F',s:3,r:'4–8',kg:1,desc:120},
+    {n:'Curl de Bíceps Inclinado',t:'8BAB2735',s:3,r:'8–12',nota:'Superserie A1',kg:1,desc:60},
+    {n:'Extensión de Tríceps',t:'8347DFD1',s:3,r:'8–12',nota:'Con las dos manos. Superserie A2',kg:1,desc:60},
+    {n:'Elevación de disco por encima de la cabeza',t:'54E60954',s:4,r:'15–20',nota:'Superserie B1',kg:1,desc:60},
+    {n:'Vuelos Posteriores a Un Brazo',t:'9264ADA1',s:3,r:'15–20',lado:1,nota:'Superserie B2',kg:1,desc:60}]},
   {id:'pierna-a',b:'pesas',t:'Pierna A',min:60,foco:'Fuerza de base e ingles fuertes',antes:'plio-sup-a',ej:[
     {n:'Sentadilla trasera',s:4,r:'5',nota:'RPE 7–8',kg:1,desc:150,casa:{n:'Sentadilla búlgara con mochila',r:'8',lado:1}},
     {n:'Peso muerto rumano',s:3,r:'8',nota:'Cadera atrás, espalda recta',kg:1,desc:120,casa:{n:'Peso muerto a una pierna con mochila',r:'10',lado:1}},
@@ -103,7 +136,8 @@ function load(){ var s=lee(KEY); s.log=Array.isArray(s.log)?s.log:[]; s.hoy=s.ho
 function loadH(){ var h=lee(KEYH); h.mes=h.mes||{}; h.sub=h.sub||{}; h.rut=Array.isArray(h.rut)?h.rut:[]; return h; }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
 function saveH(){ gen++; rutinas(); try{ localStorage.setItem(KEYH,JSON.stringify(hv)); }catch(e){ toast('No queda sitio en este navegador para guardar el historial'); } }
-function rutinas(){ ENTRENOS=FIJOS.slice(); hv.rut.forEach(function(r){ if(/^First Sip · /.test(r.t)) return; var n=r.ej.reduce(function(t,e){ return t+(e.seg?e.seg/60*e.s:e.s*2.6); },0); ENTRENOS.push({id:'hv-'+r.rid,b:'pesas',t:r.t,min:Math.round(n/5)*5||30,foco:'Tu rutina de Hevy',ej:r.ej,hv:1}); });
+function rutinas(){ ENTRENOS=FIJOS.slice(); hv.rut.forEach(function(r){ var fijo=FIJOS.find(function(e){ return e.id==='hv-'+r.rid; }); if(fijo){ // ya es fija: de la rutina traída solo se aprovechan los kilos
+    fijo.ej.forEach(function(e){ var x=r.ej.find(function(y){ return y.t===e.t; }); if(x) e.pl=x.pl; }); return; } if(/^First Sip · /.test(r.t)) return; var n=r.ej.reduce(function(t,e){ return t+(e.seg?e.seg/60*e.s:e.s*2.6); },0); ENTRENOS.push({id:'hv-'+r.rid,b:'pesas',t:r.t,min:Math.round(n/5)*5||30,foco:'Tu rutina de Hevy',ej:r.ej,hv:1}); });
   POR={}; ENTRENOS.forEach(function(e){ POR[e.id]=e; }); }
 rutinas();
 
@@ -136,7 +170,7 @@ function bloquesDe(w){ var pes=0,car=0,mov=0,pli=0; w.ej.forEach(function(e){ va
 var memo={g:-1};
 function sesiones(){ if(memo.g===gen&&memo.n===st.log.length&&memo.l===st.log) return memo.r;
   var A=st.log.map(function(l){ var E=POR[l.id], ej=l.ej; if(!ej){ ej=[]; for(var n in l.kg||{}) if(+l.kg[n]>0) ej.push({n:n,ss:[{k:+l.kg[n]}]}); }
-    return {k:l.k,id:l.id,t:E?E.t:l.t||'Entreno',at:l.at,ini:l.ini||l.at-(E?E.min:30)*6e4,b:[E?E.b:'pesas'],ej:ej,ron:l.ron,src:'f',l:l}; }), T={};
+    return {k:l.k,id:l.id,t:E?E.t:l.t||'Entreno',at:l.at,ini:l.ini||l.at-(E?E.min:30)*6e4,b:E&&E.hv&&ej.length?bloquesDe({ej:ej}):[E?E.b:'pesas'],ej:ej,ron:l.ron,src:'f',l:l}; }), T={};
   FIJOS.forEach(function(e){ T['First Sip · '+e.t]=e.id; });
   Object.keys(hv.mes).forEach(function(m){ hv.mes[m].forEach(function(w){ var b=bloquesDe(w);
     // el mismo entreno apuntado en los dos sitios cuenta una vez
@@ -189,7 +223,7 @@ function hoyN(){ return (new Date().getDay()+6)%7; }
 function planDe(n){ return (st.plan[n]||[]).map(function(i){ return POR[i]; }).filter(Boolean); }
 function hayPlan(){ for(var i=0;i<7;i++) if(planDe(i).length) return true; return false; }
 // sin plan: de tu grupo de rutinas (las de Hevy o las de aquí), la que hace más que no tocas
-function siguiente(){ var u=sesiones().find(function(s){ return s.b.indexOf('pesas')>=0&&POR[s.id]; }), g=ENTRENOS.filter(function(e){ return e.b==='pesas'&&!!e.hv===!!(u&&POR[u.id].hv); }); return g.slice().sort(function(a,b){ var x=ultimo(a.id),y=ultimo(b.id); return (x?x.at:0)-(y?y.at:0); })[0]; }
+function siguiente(){ var u=sesiones().find(function(s){ return s.b.indexOf('pesas')>=0&&POR[s.id]; }), g=ENTRENOS.filter(function(e){ return e.b==='pesas'&&!!e.hv===!!(!u||POR[u.id].hv); }); return g.slice().sort(function(a,b){ var x=ultimo(a.id),y=ultimo(b.id); return (x?x.at:0)-(y?y.at:0); })[0]; }
 function vHoy(){
   var ini=dia0(Date.now()), hechos=sesiones().filter(function(s){ return s.at>=ini; }), plan=hayPlan(), L=plan?planDe(hoyN()):[siguiente()], c=el('div','fhoyc');
   var q=el('div','fhq'); q.appendChild(el('p','fdia',new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})));
@@ -209,7 +243,7 @@ function vHoy(){
   vista.appendChild(w); vista.appendChild(pintaBloques());
   var ed=el('details','fplan'), su=el('summary','',plan?'Cambiar mi semana':'Planificar mi semana'); ed.appendChild(su); ed.open=!!st.edita; ed.ontoggle=function(){ st.edita=ed.open; };
   ed.appendChild(el('p','fnota','Elige qué toca cada día y aquí te saldrá al abrir. Hay sitio para dos entrenos al día.'));
-  DL.forEach(function(n,d){ var r=el('div','fpd'); r.appendChild(el('b','',n)); [0,1].forEach(function(j){ var s=el('select','sel fsel'); s.id='plan-'+d+'-'+j; s.setAttribute('aria-label',n+(j?', segundo entreno':', entreno')); s.appendChild(new Option(j?'Nada más':'Descanso','')); Object.keys(BLOQUES).forEach(function(k){ var g=el('optgroup'); g.label=BLOQUES[k].t; ENTRENOS.forEach(function(E){ if(E.b===k) g.appendChild(new Option(E.t+(E.hv?' (Hevy)':''),E.id)); }); s.appendChild(g); }); s.value=(st.plan[d]||[])[j]||''; if(s.selectedIndex<0) s.value='';
+  DL.forEach(function(n,d){ var r=el('div','fpd'); r.appendChild(el('b','',n)); [0,1].forEach(function(j){ var s=el('select','sel fsel'); s.id='plan-'+d+'-'+j; s.setAttribute('aria-label',n+(j?', segundo entreno':', entreno')); s.appendChild(new Option(j?'Nada más':'Descanso','')); Object.keys(BLOQUES).forEach(function(k){ var g=el('optgroup'); g.label=BLOQUES[k].t; ENTRENOS.forEach(function(E){ if(E.b===k) g.appendChild(new Option(E.t,E.id)); }); s.appendChild(g); }); s.value=(st.plan[d]||[])[j]||''; if(s.selectedIndex<0) s.value='';
       s.onchange=function(){ var a=[r.querySelectorAll('select')[0].value,r.querySelectorAll('select')[1].value].filter(Boolean); if(a.length) st.plan[d]=a; else delete st.plan[d]; guardaPlan(); s.blur(); pinta(); }; r.appendChild(s); }); ed.appendChild(r); });
   vista.appendChild(ed); }
 function pintaBloques(){ var bs=el('div','fbs'); bs.setAttribute('role','group'); bs.setAttribute('aria-label','Bloques');
@@ -220,7 +254,7 @@ function pintaBloques(){ var bs=el('div','fbs'); bs.setAttribute('role','group')
 /* ---------- Entrenos ---------- */
 var det;
 function vEntrenos(){ vista.appendChild(pintaBloques()); var b=st.b, lista=ENTRENOS.filter(function(e){ return e.b===b; }), sel=POR[st.sel[b]]&&POR[st.sel[b]].b===b?st.sel[b]:lista[0].id, cu=el('div','fcuerpo'), ses=el('div','fses'), mix=lista.some(function(e){ return e.hv; }); ses.setAttribute('role','group'); ses.setAttribute('aria-label','Entrenos');
-  lista.forEach(function(e,i){ if(mix&&(!i||!!lista[i-1].hv!==!!e.hv)) ses.appendChild(el('h4','fgr',e.hv?'De Hevy':'First Sip')); var x=bt('fsb',null,function(){ st.sel[b]=e.id; save(); pinta(); }); x.setAttribute('aria-pressed',String(e.id===sel)); x.appendChild(el('b','',e.t)); var u=ultimo(e.id); x.appendChild(el('span','',e.min+' min · '+(u?hace(u.at):'sin hacer'))); ses.appendChild(x); });
+  lista.forEach(function(e,i){ if(mix&&(!i||!!lista[i-1].hv!==!!e.hv)) ses.appendChild(el('h4','fgr',e.hv?'Mis rutinas':'First Sip')); var x=bt('fsb',null,function(){ st.sel[b]=e.id; save(); pinta(); }); x.setAttribute('aria-pressed',String(e.id===sel)); x.appendChild(el('b','',e.t)); var u=ultimo(e.id); x.appendChild(el('span','',e.min+' min · '+(u?hace(u.at):'sin hacer'))); ses.appendChild(x); });
   det=el('div','fdet'); cu.appendChild(ses); cu.appendChild(det); vista.appendChild(cu); detalle(POR[sel]); var a=ses.querySelector('[aria-pressed="true"]'); if(a&&ses.scrollWidth>ses.clientWidth) ses.scrollLeft=a.offsetLeft-ses.offsetLeft-60; }
 function txt(e){ return (e.seg?seg(e.seg):e.r)+(e.lado?' por lado':''); }
 function unidad(e){ return e.seg?null:/\d\s*m$/.test(e.r)?'m':/máximo/.test(e.r)?'s':/min|rondas/.test(e.r)?null:'r'; }
@@ -365,7 +399,7 @@ function pintaH(cu,con,msg){ cu.textContent=''; var av=function(t,mal){ var p=el
   if(msg&&msg.b){ av2.textContent=msg.b; av2.hidden=false; } B.appendChild(av2); B.appendChild(el('p','fnota','Se importa en la app de Hevy, en Perfil › Ajustes › Exportar e importar datos › Importar datos › Strong CSV. Hevy no deja que otras apps le metan entrenos hechos de otra forma.')); cu.appendChild(B);
   /* rutinas */
   if(con){ var C=el('section'), av3=av(''); av3.hidden=true; if(msg&&msg.c){ av3.textContent=msg.c; av3.hidden=false; if(msg.mal) av3.classList.add('mal'); } C.appendChild(el('h4','','Llevar una rutina a Hevy')); var real=hv.rut.filter(function(r){ return !r.copia; });
-    var f=el('div','fru'), s1=el('select','sel'), s2=el('select','sel'), l1=el('label','','Entreno'), l2=el('label','','En Hevy'); s1.id='fr1'; s2.id='fr2'; FIJOS.forEach(function(E){ if(E.b==='pesas') s1.appendChild(new Option(E.t,E.id)); }); s2.appendChild(new Option('Crear rutina nueva','')); real.forEach(function(r){ s2.appendChild(new Option('Sustituir «'+r.t+'»',r.rid)); }); l1.appendChild(s1); l2.appendChild(s2); f.appendChild(l1); f.appendChild(l2); C.appendChild(f);
+    var f=el('div','fru'), s1=el('select','sel'), s2=el('select','sel'), l1=el('label','','Entreno'), l2=el('label','','En Hevy'); s1.id='fr1'; s2.id='fr2'; FIJOS.forEach(function(E){ if(E.b==='pesas'&&!E.hv) s1.appendChild(new Option(E.t,E.id)); }); s2.appendChild(new Option('Crear rutina nueva','')); real.forEach(function(r){ s2.appendChild(new Option('Sustituir «'+r.t+'»',r.rid)); }); l1.appendChild(s1); l2.appendChild(s2); f.appendChild(l1); f.appendChild(l2); C.appendChild(f);
     C.appendChild(el('p','fnota',hv.at&&real.length>=4?'Tienes '+real.length+' rutinas y la versión gratis de Hevy solo guarda 4. Para llevar una sin pagar, sustituye otra: aquí se queda una copia de la que quites.':'La versión gratis de Hevy guarda 4 rutinas.'));
     var seguro=false, bo=bt('btn','Llevar a Hevy',function(){ if(ocup) return; var E=POR[s1.value], r=real.find(function(q){ return q.rid===s2.value; }); if(!seguro){ seguro=true; bo.textContent=r?'Sí, sustituir «'+r.t+'»':'Sí, crear «First Sip · '+E.t+'»'; return; }
       ocup=true; bo.disabled=true; av3.hidden=false; av3.classList.remove('mal'); av3.textContent='Enviando…'; if(r){ var cp=Object.assign({},r,{rid:r.rid+'-copia',t:r.t+' (copia)',copia:1}); hv.rut=hv.rut.filter(function(q){ return q.rid!==cp.rid; }).concat(/^First Sip · /.test(r.t)?[]:[cp]); hv.at=Date.now(); saveH(); subirRut(); }
