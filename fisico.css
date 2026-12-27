@@ -140,6 +140,14 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
   .fuv li{font-size:14px}.fhc .btn{width:100%;justify-content:center}.fru{grid-template-columns:minmax(0,1fr)}.fhd .fmasop{width:100%}.fcta{gap:9px;padding-left:14px}.fcta .btn{padding-inline:10px}
 }
 
+/* pauta de cadera */
+.fpau{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold-hi);border-radius:4px;padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.fpah h3{margin:0;font:800 21px/1.15 var(--f-display)}.fpah p{margin:5px 0 0;color:var(--muted);max-width:68ch}.fpau .btn{min-height:44px}.fpau .fmb{padding-left:0;margin-block:-6px -8px}
+.fpag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.fpai{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:3px;padding:10px 12px;min-height:48px;cursor:pointer}.fpai b{font-weight:600}.fpai span{font-size:13.5px;color:var(--muted)}.fpai:hover{border-color:var(--ink)}.fpai:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.fpai.ok{background:var(--ink);border-color:var(--ink);color:#fff}.fpai.ok span{color:#d5daea}
+@media (max-width:640px){.fpau{padding:14px}.fpag{grid-template-columns:minmax(0,1fr);gap:6px}.fpai{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}.fpai span{white-space:nowrap}.fpau>.btn{width:100%}}
+
 /* ===== Móvil: dedos, lectura y barra de abajo (el PC no cambia) ===== */
 .tico,.lmv{display:none}
 @media (max-width:640px){

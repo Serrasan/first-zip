@@ -13,7 +13,7 @@ var BLOQUES={
   pesas:{t:'Pesas',meta:4,ico:'<path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12"/>'},
   plio:{t:'Pliometría',meta:4,ico:'<path d="M5 20h14M12 16V4M7.5 8.5 12 4l4.5 4.5"/>'},
   cardio:{t:'Cardio',meta:3,ico:'<path d="M3 12h4l2.5-6 4.5 12 2.5-6H21"/>'},
-  movi:{t:'Movilidad',meta:3,ico:'<path d="M19 7a8 8 0 1 0 1 7M19.5 3v4.5H15"/>'}
+  movi:{t:'Movilidad',meta:4,ico:'<path d="M19 7a8 8 0 1 0 1 7M19.5 3v4.5H15"/>'}
 };
 var ENTRENOS=[
   // Mis rutinas de Hevy, sin el cardio final. id = 'hv-' + id de la rutina: así enlazan con lo hecho en Hevy
@@ -116,6 +116,11 @@ var ENTRENOS=[
     {n:'Elevación de rodilla con kettlebell',s:3,r:'8',lado:1,nota:'Colgada del pie. 2 s arriba',kg:1,desc:45},
     {n:'Mariposa con discos',s:3,r:'8',nota:'Un disco en cada rodilla. 3 s abajo',kg:1,desc:45},
     {n:'Jefferson curl',s:2,r:'6',nota:'Muy ligero, vértebra a vértebra. Sáltalo si te molesta la espalda',kg:1,desc:60}]},
+  {id:'movi-cadera-c',b:'movi',t:'Cadera después del tatami',min:10,foco:'Elige tus dos zonas más cerradas y respira tranquilo',elige:2,ej:[
+    {n:'Rana',s:2,seg:60,nota:'Aductores. Visto desde arriba'},
+    {n:'Flexor de cadera en la pared',s:2,seg:60,lado:1,nota:'Flexores'},
+    {n:'Isquios tumbado con cinturón',s:2,seg:60,lado:1,nota:'Isquios'},
+    {n:'Paloma',s:2,seg:60,lado:1,nota:'Glúteo. Sin dolor en la rodilla'}]},
   {id:'movi-hombro',b:'movi',t:'Tren superior',min:12,foco:'Hombros, espalda alta y muñecas',ej:[
     {n:'Dislocaciones con el cinturón',s:2,r:'10',nota:'Agarre ancho, codos estirados. Usa el cinturón de BJJ',desc:30},
     {n:'Giros torácicos a cuatro patas',s:2,r:'6',lado:1},
@@ -184,7 +189,7 @@ function veces(e){ sesiones(); var c=H.clave(e); if(memo.u[c]) return memo.u[c];
 
 function lunes(){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-(d.getDay()+6)%7); return d.getTime(); }
 function dia0(t){ var d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
-function semana(b){ var l=lunes(); return sesiones().filter(function(x){ return x.at>=l&&x.b.indexOf(b)>=0; }).length; }
+function semana(b){ var l=lunes(); return sesiones().filter(function(x){ return x.at>=l&&x.b.indexOf(b)>=0&&x.id!=='movi-antes'; }).length; } // el previo es calentar: no suma
 function ultimo(id){ return sesiones().find(function(x){ return x.id===id; })||null; }
 function hace(at){ var d=Math.round((dia0(Date.now())-dia0(at))/DIA); return d<=0?'hoy':d===1?'ayer':d<14?'hace '+d+' días':d<60?'hace '+Math.round(d/7)+' semanas':'hace '+Math.round(d/30.4)+' meses'; }
 function num(n){ return String(Math.round(n*10)/10).replace('.',','); }
@@ -257,7 +262,16 @@ function pintaBloques(){ var bs=el('div','fbs'); bs.setAttribute('role','group')
 var det;
 function vEntrenos(){ vista.appendChild(pintaBloques()); var b=st.b, lista=ENTRENOS.filter(function(e){ return e.b===b; }), sel=POR[st.sel[b]]&&POR[st.sel[b]].b===b?st.sel[b]:lista[0].id, cu=el('div','fcuerpo'), ses=el('div','fses'), mix=lista.some(function(e){ return e.hv; }); ses.setAttribute('role','group'); ses.setAttribute('aria-label','Entrenos');
   lista.forEach(function(e,i){ if(mix&&(!i||!!lista[i-1].hv!==!!e.hv)) ses.appendChild(el('h4','fgr',e.hv?'Mis rutinas':'First Sip')); var x=bt('fsb',null,function(){ st.sel[b]=e.id; save(); pinta(); }); x.setAttribute('aria-pressed',String(e.id===sel)); x.appendChild(el('b','',e.t)); var u=ultimo(e.id); x.appendChild(el('span','',e.min+' min · '+(u?hace(u.at):'sin hacer'))); ses.appendChild(x); });
-  det=el('div','fdet'); cu.appendChild(ses); cu.appendChild(det); vista.appendChild(cu); detalle(POR[sel]); var a=ses.querySelector('[aria-pressed="true"]'); if(a&&ses.scrollWidth>ses.clientWidth) ses.scrollLeft=a.offsetLeft-ses.offsetLeft-60; }
+  det=el('div','fdet'); cu.appendChild(ses); cu.appendChild(det); if(b==='movi') vista.appendChild(pauta()); vista.appendChild(cu); detalle(POR[sel]); var a=ses.querySelector('[aria-pressed="true"]'); if(a&&ses.scrollWidth>ses.clientWidth) ses.scrollLeft=a.offsetLeft-ses.offsetLeft-60; }
+/* pauta de cadera: 8 semanas. El inicio va en st.plan.cad (un lunes), así se guarda con el plan */
+var PAUTA=[['movi-cadera',1],['movi-cadera-b',1],['movi-cadera-c',2]];
+function pauta(){ var c=el('section','fpau'), t0=st.plan.cad, h=el('div','fpah'), n=t0?Math.round((lunes()-t0)/(7*DIA))+1:0; c.setAttribute('aria-label','Pauta de cadera'); c.appendChild(h);
+  function boton(x){ return bt('btn',x,function(){ var d=new Date(lunes()); if(hoyN()>2) d.setDate(d.getDate()+7); st.plan.cad=d.getTime(); guardaPlan(); pinta(); }); }
+  if(!t0||n>8){ h.appendChild(el('h3','',t0?'Ocho semanas de cadera, hechas':'Pauta de cadera: 8 semanas')); h.appendChild(el('p','',t0?'Repite la foto en cosaca, pancake y mariposa y compárala con la primera.':'Una hora a la semana en cuatro ratos: A, B y dos de estirar después del tatami.')); c.appendChild(boton(t0?'Empezar otra vez':'Empezar')); return c; }
+  h.appendChild(el('h3','',n<1?'Cadera: empiezas el '+new Date(t0).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'}):'Cadera: semana '+n+' de 8'));
+  h.appendChild(el('p','',n<2?'Hazte la foto de partida en cosaca, pancake y mariposa. Poco peso y busca profundidad.':n===2?'Poco peso y busca profundidad.':n===4||n===8?'Esta semana toca foto: cosaca, pancake y mariposa. Si no ves cambio, añade un rato más de estirar.':'Sube peso solo si bajas igual de abajo.'));
+  var g=el('div','fpag'), S=sesiones(), l=lunes(); PAUTA.forEach(function(p){ var E=POR[p[0]], k=S.filter(function(s){ return s.at>=l&&s.id===E.id; }).length, x=bt('fpai'+(k>=p[1]?' ok':''),null,function(){ abre(E); }); x.appendChild(el('b','',E.t)); x.appendChild(el('span','',(k>=p[1]?'✓ ':'')+k+' de '+p[1]+' esta semana')); g.appendChild(x); }); c.appendChild(g);
+  var ya=false, q=bt('fmb','Dejar la pauta',function(){ if(!ya){ ya=true; q.textContent='Sí, dejarla'; return; } delete st.plan.cad; guardaPlan(); pinta(); }); c.appendChild(q); return c; }
 function txt(e){ return (e.seg?seg(e.seg):e.r+(e.s===1&&/^\d+$/.test(e.r)?' veces':''))+(e.lado?' por lado':''); }
 function unidad(e){ return e.seg?null:/\d\s*m$/.test(e.r)?'m':/máximo/.test(e.r)?'s':/min|rondas/.test(e.r)?null:'r'; }
 function conKg(E){ return E.ej.some(function(e){ return e.kg; }); }
@@ -292,6 +306,7 @@ function detalle(E){
         r.appendChild(marca(id,j)); tb.appendChild(r); })(j2);
       var ma=el('div','fmm'); ma.appendChild(bt('fmb','+ Serie',function(){ h.v[k+'.n']=ns+1; h.at=Date.now(); save(); pinta(); })); if(ns>1&&!h.ok[k+'.'+(ns-1)]) ma.appendChild(bt('fmb','− Serie',function(){ h.v[k+'.n']=ns-1; delete h.v[k+'.'+(ns-1)]; save(); pinta(); })); tb.appendChild(ma); li.appendChild(tb); }
     ol.appendChild(li); });
+  if(E.elige) total=Math.min(total,E.elige*E.ej[0].s);
   det.appendChild(ol);
   if(E.b==='movi'&&conKg(E)) det.appendChild(el('p','fnota','Empieza ligero y sube peso solo si llegas igual de abajo. Tiene que tirar, no doler.'));
   else if(E.b==='pesas') det.appendChild(el('p','fnota','Si repites lo de la última vez, marca la serie y ya: los números en gris se apuntan solos.'+(E.hv?'':' RPE 7 es dejarte unas 3 repeticiones; RPE 8, unas 2.')));
