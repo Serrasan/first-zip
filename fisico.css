@@ -158,7 +158,11 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
 
 /* hoja de solo lectura */
 .fej li{flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:16px}.fej .fdo{color:var(--gold-hi);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}.fej .fpr{font-size:14.5px}
-@media (min-width:1000px){.fej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+.fej li{display:block;padding:14px 0}.fli{display:flex;align-items:flex-start;gap:14px}.fli+.fli{margin-top:14px}.fli .fin{flex:1}
+.fnm{flex:none;width:40px;font:900 26px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.fej .fgru{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold-hi);border-radius:4px;padding:12px 14px 14px;margin:0 0 12px}.fgru+li:not(.fgru){border-top:0;padding-top:4px}li:not(.fgru)+.fgru{margin-top:0}
+.fgc{margin:0 0 12px;font-size:14.5px;color:var(--muted)}.fgc b{display:block;color:var(--ink);font:800 17px/1.25 var(--f-display)}
+@media (max-width:640px){.fli{gap:10px}.fnm{width:30px;font-size:21px}.fej .fgru{padding:12px 10px;margin-inline:-6px}}
 
 /* ===== Móvil: dedos, lectura y barra de abajo (el PC no cambia) ===== */
 .tico,.lmv{display:none}

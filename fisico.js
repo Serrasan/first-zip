@@ -147,16 +147,16 @@ var ENTRENOS=[
     {n:'Plancha de antebrazos',s:4,seg:60,nota:'Superserie A2. Glúteo apretado',desc:60},
     {n:'Plancha lateral',s:3,seg:45,lado:1,nota:'Sobre el antebrazo',desc:60},
     {n:'Cuello isométrico',s:3,seg:30,lado:1,nota:'Antebrazo en la sien, empuje medio',desc:60}]},
-  {id:'sg-torso-2',b:'pesas',sg:1,antes:'plio-inf-b',t:'Torso: resistencia',min:45,foco:'Todo en superserie, 60 s de descanso',ej:[
+  {id:'sg-torso-2',b:'pesas',sg:1,antes:'plio-inf-b',t:'Torso: resistencia',min:45,foco:'Pecho, hombro y abdomen, más ligero',ej:[
     {n:'Contractora con antebrazos',s:4,r:'12',nota:'Superserie A1. Última serie al fallo',kg:1,desc:0},
     {n:'Elevación lateral en máquina',s:4,r:'15',nota:'Superserie A2. Última serie al fallo',kg:1,desc:60},
     {n:'Rodillas al pecho en paralelas',s:4,r:'15',nota:'Superserie B1',desc:0},
     {n:'Plancha lateral',s:4,seg:40,lado:1,nota:'Superserie B2',desc:60}]},
-  {id:'sg-tronco',b:'pesas',sg:1,t:'Tronco en casa',min:35,foco:'Circuito sin material: una serie de cada y vuelta a empezar',ej:[
+  {id:'sg-tronco',b:'pesas',sg:1,t:'Tronco en casa',cir:3,min:35,foco:'Abdomen y cuello, sin material',ej:[
     {n:'Plancha de antebrazos',s:5,seg:60,nota:'Glúteo apretado',desc:0},
     {n:'Plancha lateral',s:5,seg:40,lado:1,nota:'Sobre el antebrazo',desc:0},
-    {n:'Bicho muerto',s:5,r:'10',lado:1,nota:'Y 1 min de descanso',desc:60},
-    {n:'Cuello isométrico',s:3,seg:30,lado:1,nota:'Al acabar las 5 rondas',desc:30}]},
+    {n:'Bicho muerto',s:5,r:'10',lado:1,nota:'Lumbar pegada al suelo',desc:60},
+    {n:'Cuello isométrico',s:3,seg:30,lado:1,nota:'Antebrazo en la sien, empuje medio',desc:30}]},
   {id:'sg-sprints',b:'cardio',sg:1,t:'Sprints en bici',min:30,foco:'Bici estática sin manos: 20 sprints cortos',timer:[10,50,20,300,300],ej:[
     {n:'Pedaleo suave sin manos',s:1,r:'5 min',nota:'Brazos cruzados'},
     {n:'10 s a tope + 50 s suave, sin manos',ron:1,s:20,r:'20 rondas',nota:'Si pierdes estabilidad, apoya los antebrazos'},
@@ -337,14 +337,16 @@ function detalle(E){
   if(E.timer) det.appendChild(bt('btn ftimer','Abrir en el timer',function(){ alTimer(E); }));
   if(filaRon(E)>=0){ var m=marcados(E).length, N=E.ej[filaRon(E)].s, c=el('div','fcont'), c1=el('div','fhoy'); c1.appendChild(el('b','',String(m))); c1.appendChild(el('span','','de '+N+' intervalos')); c.appendChild(c1);
     [[sumaRon(E.id,lunes()),'esta semana'],[sumaRon(E.id),'en total']].forEach(function(x){ var q=el('div'); q.appendChild(el('b','',String(x[0]))); q.appendChild(el('span','',x[1])); c.appendChild(q); }); det.appendChild(c); }
-  // hoja de solo lectura: dibujo, ejercicio, series, descanso y nota
-  var ol=el('ol','fej');
-  E.ej.forEach(function(e0){
-    var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc,ron:e0.ron},e0.casa):e0, li=el('li'), inf=el('div','fin'), fo=fotos(e.n,e.t);
-    if(fo.length){ var th=bt('fth',null,function(){ ver(e,fo,th); }), im=el('img'); th.setAttribute('aria-label','Ver el dibujo en grande: '+e.n); im.alt=''; im.loading='lazy'; im.width=84; im.height=60; im.src=fo[0]; th.appendChild(im); li.appendChild(th); }
-    inf.appendChild(el('b','',e.n)); inf.appendChild(el('strong','fdo',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e)));
-    var d=[e.desc?'Descanso '+(e.desc%60===0||e.desc>=120?num(e.desc/60)+' min':e.desc+' s'):'',e.nota||''].filter(Boolean).join('. '); if(d) inf.appendChild(el('span','fpr',d));
-    li.appendChild(inf); ol.appendChild(li); });
+  // hoja de solo lectura, numerada en el orden en que se hace. Las superseries («Superserie A1», «A2») y los circuitos (cir) van en un mismo número: 2A, 2B
+  var ol=el('ol','fej'), G=[], dsc=function(x){ return x%60===0||x>=120?num(x/60)+' min':x+' s'; };
+  E.ej.forEach(function(e0,i){ var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc,ron:e0.ron},e0.casa):Object.assign({},e0), m=/\s*Superserie ([A-Z])\d\.?\s*/.exec(e0.nota||''), g=i<E.cir?'cir':m?m[1]:'', u=G[G.length-1]; if(m&&!alt) e.nota=e.nota.replace(m[0],' ').trim().replace(/\.$/,''); if(g&&u&&u.g===g) u.L.push(e); else G.push({g:g,L:[e]}); });
+  G.forEach(function(q,n){ var v=q.L.length>1, li=el('li',v?'fgru':''), des=Math.max.apply(null,q.L.map(function(e){ return e.desc||0; }));
+    if(v){ var c=el('p','fgc'); c.appendChild(el('b','',(n+1)+'. '+(q.g==='cir'?'Circuito':'Superserie'))); c.appendChild(document.createTextNode((q.g==='cir'?q.L[0].s+' rondas, una serie de cada':'Una serie de cada, sin parar')+(des?'. Luego descansa '+dsc(des)+' y repite':''))); li.appendChild(c); }
+    q.L.forEach(function(e,k){ var r=el('div','fli'), inf=el('div','fin'), fo=fotos(e.n,e.t); r.appendChild(el('span','fnm',(n+1)+(v?String.fromCharCode(65+k):'')));
+      if(fo.length){ var th=bt('fth',null,function(){ ver(e,fo,th); }), im=el('img'); th.setAttribute('aria-label','Ver el dibujo en grande: '+e.n); im.alt=''; im.loading='lazy'; im.width=84; im.height=60; im.src=fo[0]; th.appendChild(im); r.appendChild(th); }
+      inf.appendChild(el('b','',e.n)); inf.appendChild(el('strong','fdo',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e)));
+      var d=[e.desc&&!v?'Descanso '+dsc(e.desc):'',e.nota||''].filter(Boolean).join('. '); if(d) inf.appendChild(el('span','fpr',d));
+      r.appendChild(inf); li.appendChild(r); }); ol.appendChild(li); });
   det.appendChild(ol);
   if(E.b==='movi'&&conKg(E)) det.appendChild(el('p','fnota','Empieza ligero y sube peso solo si llegas igual de abajo. Tiene que tirar, no doler.'));
   else if(E.ej.some(function(e){ return /RPE/.test(e.nota||''); })) det.appendChild(el('p','fnota','RPE 7 es dejarte unas 3 repeticiones; RPE 8, unas 2.'));
