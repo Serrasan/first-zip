@@ -1139,14 +1139,15 @@ function beep(freq,dur,times=1,gap=.18){ try{ actx=actx||new (window.AudioContex
 const fmt=s=>{s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 function tSeg(id,opts,key){ const box=$(id); box.textContent="";
   for(const [v,n] of opts){ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=n; b.setAttribute("aria-pressed",String(T[key]===v));
-    b.onclick=()=>{ T.warm=T.cool=0; T.src=null; T[key]=v; ME[key==="work"?"tw":"tr"]=v; saveMe(); tSeg(id,opts,key); if(T.phase==="idle") tPaint(); }; box.appendChild(b); } }
+    b.onclick=()=>{ T.warm=T.cool=0; T.src=null; T.seq=false; T[key]=v; ME[key==="work"?"tw":"tr"]=v; saveMe(); tSeg(id,opts,key); if(T.phase==="idle") tPaint(); }; box.appendChild(b); } }
 function tPaint(){
-  const g=T.warm||T.cool, st={idle:"Listo",prep:T.warm?"Calentar":"Preparados",work:g?"¡Fuerte!":"¡Lucha!",rest:g?"Suave":"Descanso",cool:"Vuelta a la calma",done:"Terminado"}[T.phase];
+  const g=T.warm||T.cool, st={idle:"Listo",prep:T.warm?"Calentar":"Preparados",work:g?"¡Fuerte!":"¡Lucha!",rest:g&&!T.seq?"Suave":"Descanso",cool:"Vuelta a la calma",done:"Terminado"}[T.phase];
   const left=T.phase==="idle"?T.work:T.left;
   const total={prep:T.warm||10,work:T.work,rest:T.rest,cool:T.cool}[T.phase]||T.work;
-  $("tclock").dataset.st=(T.phase==="cool"?"rest":T.phase)+(T.phase==="work"&&T.left<=30?" last":"");
+  $("tclock").dataset.st=(T.phase==="cool"?"rest":T.phase)+(T.phase==="work"&&T.left<=30&&T.work>45?" last":"");
   $("tState").textContent=st; $("tTime").textContent=T.phase==="done"?"Oss":fmt(left);
   $("tRound").textContent=T.phase==="done"?`${T.rounds} rounds completados`:g&&T.phase==="idle"?`${T.rounds} rounds · ${Math.round((T.warm+T.cool+T.rounds*(T.work+T.rest))/60)} min en total`:T.phase==="cool"?"Último tramo":`Round ${T.round} de ${T.rounds}`;
+  const ej=T.src&&window.fisicoAhora?fisicoAhora():""; if(ej) $("tRound").textContent=ej; $("tRound").classList.toggle("ej",!!ej);
   $("tBar").style.width=(T.phase==="idle"||T.phase==="done"?0:(1-T.left/total)*100)+"%";
   $("tStart").textContent=T.run?"Pausa":(T.phase==="idle"||T.phase==="done"?"Empezar":"Seguir");
   $("tRn").textContent=T.rounds;

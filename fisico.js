@@ -17,32 +17,28 @@ var BLOQUES={
 };
 var ENTRENOS=[
   // Mis rutinas de Hevy, sin el cardio final. id = 'hv-' + id de la rutina: así enlazan con lo hecho en Hevy
-  {id:'hv-ab6677c9-5879-48d5-9507-ccf0d7e526d7',b:'pesas',t:'Dia 1 Pierna',min:60,foco:'Cadena posterior y cuello',hv:1,ej:[
-    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De tren superior'},
+  {id:'hv-ab6677c9-5879-48d5-9507-ccf0d7e526d7',b:'pesas',t:'Dia 1 Pierna',antes:'plio-sup-a',min:45,foco:'Cadena posterior y cuello',hv:1,ej:[
     {n:'Sentadilla Búlgara',t:'B5D3A742',s:3,r:'4–8',lado:1,kg:1,desc:120},
     {n:'Extensión de Espalda',t:'091737FA',s:2,r:'4–8',nota:'Superserie A1',kg:1,desc:90},
     {n:'Flexo-extensión de columna Zercher',t:'f318c9dc-f0d1-48a1-bd31-61d9386227b5',s:2,r:'4–8',nota:'Superserie A2',kg:1,desc:60},
     {n:'Peso Muerto Sumo',t:'D20D7BBE',s:2,r:'4–8',kg:1,desc:120},
     {n:'Flexiones de Cuello Acostado',t:'31B8DA0F',s:3,r:'20–30',nota:'Superserie B1',kg:1,desc:60},
     {n:'Extensión de Cuello Acostado',t:'D6A73CF2',s:3,r:'15',nota:'Superserie B2',kg:1,desc:60}]},
-  {id:'hv-074aaed8-ca97-4f63-ac63-62ddc228a7f4',b:'pesas',t:'Dia 1 Torso',min:60,foco:'Dominada, press a una mano y brazos',hv:1,ej:[
-    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De pierna'},
+  {id:'hv-074aaed8-ca97-4f63-ac63-62ddc228a7f4',b:'pesas',t:'Dia 1 Torso',antes:'plio-inf-a',min:45,foco:'Dominada, press a una mano y brazos',hv:1,ej:[
     {n:'Dominada Supina',t:'023943F1',s:3,r:'4–8',nota:'Con lastre. Superserie A1',kg:1,desc:120},
     {n:'Press unilateral arrodillado',t:'89c39258-3704-4f13-87cd-9a4505f698c0',s:3,r:'4–8',lado:1,nota:'Superserie A2',kg:1,desc:120},
     {n:'Curl Zottman',t:'123EE239',s:3,r:'8–12',nota:'Superserie B1',kg:1,desc:90},
     {n:'Press Francés',t:'68F8A292',s:3,r:'8–12',nota:'Superserie B2',kg:1,desc:90},
     {n:'Pullover',t:'67280085',s:2,r:'4–8',nota:'Cada repetición, 3–5 s. Superserie C1',kg:1,desc:60},
     {n:'Aperturas',t:'12017185',s:2,r:'4–8',nota:'Cada repetición, 3–5 s. Superserie C2',kg:1,desc:60}]},
-  {id:'hv-19fc7c0d-3373-4c36-ac2c-2b7a2abd6cf6',b:'pesas',t:'Dia 2 Pierna',min:60,foco:'Zercher, isquios, cuello y abdomen',hv:1,ej:[
-    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De tren superior'},
+  {id:'hv-19fc7c0d-3373-4c36-ac2c-2b7a2abd6cf6',b:'pesas',t:'Dia 2 Pierna',antes:'plio-sup-b',min:45,foco:'Zercher, isquios, cuello y abdomen',hv:1,ej:[
     {n:'Sentadilla Zercher',t:'40C6A9FC',s:3,r:'4–8',nota:'Superserie A1',kg:1,desc:120},
     {n:'Buenos Días',t:'4180C405',s:3,r:'4–8',nota:'Superserie A2',kg:1,desc:120},
     {n:'Puente de cuello con rotación',t:'bf73b84a-511b-4a0f-8111-73bfe7aece83',s:2,r:'3–6',nota:'Superserie B1',kg:1,desc:60},
     {n:'Curl de Piernas Acostado',t:'B8127AD1',s:2,r:'10–12',nota:'Superserie B2',kg:1,desc:60},
     {n:'Flexiones de Cuello Acostado',t:'31B8DA0F',s:3,r:'20–30',nota:'Flexiones laterales. Superserie C1',kg:1,desc:60},
     {n:'Levantamiento de Piernas en Barra',t:'F8356514',s:3,r:'8–12',nota:'Superserie C2',desc:60}]},
-  {id:'hv-4d967360-4f2a-4b66-9b8d-b0891630edf2',b:'pesas',t:'Torso 2',min:55,foco:'Banca, remo y brazos',hv:1,ej:[
-    {n:'Pliometría',t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',s:1,seg:900,nota:'De pierna'},
+  {id:'hv-4d967360-4f2a-4b66-9b8d-b0891630edf2',b:'pesas',t:'Torso 2',antes:'plio-inf-b',min:40,foco:'Banca, remo y brazos',hv:1,ej:[
     {n:'Press de Banca',t:'79D0BB3A',s:3,r:'4–8',kg:1,desc:120},
     {n:'Remo Inclinado',t:'55E6546F',s:3,r:'4–8',kg:1,desc:120},
     {n:'Curl de Bíceps Inclinado',t:'8BAB2735',s:3,r:'8–12',nota:'Superserie A1',kg:1,desc:60},
@@ -75,21 +71,23 @@ var ENTRENOS=[
     {n:'Dominadas supinas',s:3,r:'8',kg:1,desc:120,casa:{n:'Remo invertido con agarre supino',r:'8–10'}},
     {n:'Face pull o aperturas con banda',s:3,r:'15',desc:60,casa:{n:'Y-T-W boca abajo en el suelo',r:'10'}}]},
 
-  {id:'plio-inf-a',b:'plio',t:'Pierna · potencia',min:15,sgt:1,foco:'Potencia de salto',ej:[
-    {n:'Salto al cajón',s:4,r:'4',nota:'Aterriza suave, baja andando',desc:90,casa:{n:'Sentadilla con salto',r:'5'}},
-    {n:'Salto horizontal',s:3,r:'4',nota:'Clava la caída',desc:90},
-    {n:'Salto lateral de patinador',s:3,r:'5',lado:1,desc:60}]},
-  {id:'plio-inf-b',b:'plio',t:'Pierna · suave',min:15,sgt:1,foco:'Tobillo y rebote',ej:[
-    {n:'Saltos pogo',s:3,r:'15',nota:'Tobillo rígido, rebote rápido',desc:60},
-    {n:'Saltos laterales',s:3,r:'5',lado:1,desc:60}]},
-  {id:'plio-sup-a',b:'plio',t:'Tren superior · empuje',min:15,foco:'Empuje explosivo',ej:[
-    {n:'Pase de pecho con balón medicinal',s:4,r:'5',nota:'Lo más rápido que puedas',desc:60,casa:{n:'Flexión explosiva con manos en alto',r:'5'}},
-    {n:'Flexiones pliométricas',s:4,r:'5',nota:'Las manos se despegan',desc:90},
-    {n:'Balón medicinal al suelo',s:3,r:'6',nota:'Con todo el cuerpo',desc:60,casa:{n:'Sprawl explosivo',r:'5'}}]},
-  {id:'plio-sup-b',b:'plio',t:'Tren superior · rotación',min:15,foco:'Giro explosivo',ej:[
-    {n:'Lanzamiento rotacional a la pared',s:3,r:'5',lado:1,nota:'Gira desde la cadera',desc:60,casa:{n:'Entrada de derribo explosiva',r:'5',lado:1}},
-    {n:'Flexiones con palmada',s:3,r:'5',desc:90},
-    {n:'Balón por encima de la cabeza',s:3,r:'6',desc:60,casa:{n:'Salto vertical con brazos',r:'5'}}]},
+  // Pliometría: 30 s de ejercicio y 30 s de descanso, con 3, 4 y 5 series. seq: el timer recorre los ejercicios en orden
+  {id:'plio-sup-a',b:'plio',seq:1,t:'Plio torso 1',min:15,foco:'Empuje. Va con un día de pierna',timer:[30,30,12,180,0],ej:[
+    {n:'Flexiones pliométricas',s:3,seg:30,nota:'Las manos se despegan. Rodillas al suelo antes que perder velocidad',desc:30},
+    {n:'Pase de pecho con balón medicinal',s:4,seg:30,nota:'Lo más rápido que puedas',desc:30,casa:{n:'Flexión explosiva con manos en alto',seg:30}},
+    {n:'Balón medicinal al suelo',s:5,seg:30,nota:'Con todo el cuerpo',desc:30,casa:{n:'Sprawl explosivo',seg:30}}]},
+  {id:'plio-sup-b',b:'plio',seq:1,t:'Plio torso 2',min:15,foco:'Giro y lanzamiento. Va con un día de pierna',timer:[30,30,12,180,0],ej:[
+    {n:'Flexiones con palmada',s:3,seg:30,nota:'Si no llegas a la palmada, solo despega',desc:30},
+    {n:'Lanzamiento rotacional a la pared',s:4,seg:30,nota:'Gira desde la cadera. Cambia de lado en cada serie',desc:30,casa:{n:'Golpes rectos con giro',seg:30,nota:'Gira cadera y hombro en cada golpe'}},
+    {n:'Balón por encima de la cabeza',s:5,seg:30,nota:'Lanza largo, brazos rápidos',desc:30,casa:{n:'Flexión explosiva con manos en alto',seg:30}}]},
+  {id:'plio-inf-a',b:'plio',seq:1,sgt:1,t:'Plio pierna 1',min:15,foco:'Salto arriba y a los lados. Va con un día de torso',timer:[30,30,12,180,0],ej:[
+    {n:'Salto al cajón',s:3,seg:30,nota:'Aterriza suave, baja andando',desc:30,casa:{n:'Sentadilla con salto',seg:30}},
+    {n:'Salto lateral de patinador',s:4,seg:30,nota:'Frena un segundo en cada lado',desc:30},
+    {n:'Saltos pogo',s:5,seg:30,nota:'Tobillo rígido, rebote rápido',desc:30}]},
+  {id:'plio-inf-b',b:'plio',seq:1,sgt:1,t:'Plio pierna 2',min:15,foco:'Salto adelante y cambio de pierna. Va con un día de torso',timer:[30,30,12,180,0],ej:[
+    {n:'Salto horizontal',s:3,seg:30,nota:'Clava la caída y vuelve andando',desc:30},
+    {n:'Zancada con salto',s:4,seg:30,nota:'Cambia de pierna en el aire',desc:30},
+    {n:'Saltos laterales',s:5,seg:30,nota:'Pies juntos sobre una línea, rápido',desc:30}]},
 
   {id:'zona2',b:'cardio',sgt:1,t:'Zona 2',min:45,foco:'Base de gas para recuperar entre rondas',timer:[2700,0,1],ej:[
     {n:'Ritmo al que puedes hablar',s:1,r:'30–45 min',nota:'Bici, elíptica, remo o andar en cuesta',casa:{n:'Correr suave o andar en cuesta',r:'30–45 min'}}]},
@@ -145,14 +143,14 @@ var ENTRENOS=[
     {n:'Extensión de espalda sin peso',s:4,r:'15',nota:'Superserie A1. Brazos cruzados, 2 s arriba',desc:0},
     {n:'Gemelo en máquina',s:4,r:'15',nota:'Superserie A2. Última serie al fallo',kg:1,desc:60},
     {n:'Bicho muerto',s:3,r:'12',lado:1,nota:'Lento, lumbar pegada al suelo',desc:60}]},
-  {id:'sg-torso-1',b:'pesas',sg:1,t:'Torso: fuerza',min:60,foco:'Pecho, hombro, abdomen y cuello con los antebrazos',ej:[
+  {id:'sg-torso-1',b:'pesas',sg:1,antes:'plio-inf-a',t:'Torso: fuerza',min:60,foco:'Pecho, hombro, abdomen y cuello con los antebrazos',ej:[
     {n:'Contractora con antebrazos',s:5,r:'8',nota:'Manos abiertas, empuja con el codo',kg:1,desc:120},
     {n:'Elevación lateral en máquina',s:4,r:'12',nota:'Última serie al fallo',kg:1,desc:90},
     {n:'Rodillas al pecho en paralelas',s:4,r:'15',nota:'Superserie A1. Antebrazos apoyados, manos abiertas',desc:0},
     {n:'Plancha de antebrazos',s:4,seg:60,nota:'Superserie A2. Glúteo apretado',desc:60},
     {n:'Plancha lateral',s:3,seg:45,lado:1,nota:'Sobre el antebrazo',desc:60},
     {n:'Cuello isométrico',s:3,seg:30,lado:1,nota:'Antebrazo en la sien, empuje medio',desc:60}]},
-  {id:'sg-torso-2',b:'pesas',sg:1,t:'Torso: resistencia',min:45,foco:'Todo en superserie, 60 s de descanso',ej:[
+  {id:'sg-torso-2',b:'pesas',sg:1,antes:'plio-inf-b',t:'Torso: resistencia',min:45,foco:'Todo en superserie, 60 s de descanso',ej:[
     {n:'Contractora con antebrazos',s:4,r:'12',nota:'Superserie A1. Última serie al fallo',kg:1,desc:0},
     {n:'Elevación lateral en máquina',s:4,r:'15',nota:'Superserie A2. Última serie al fallo',kg:1,desc:60},
     {n:'Rodillas al pecho en paralelas',s:4,r:'15',nota:'Superserie B1',desc:0},
@@ -186,7 +184,7 @@ var ENTRENOS=[
     {n:'Paloma',s:2,seg:60,lado:1,nota:'Glúteo. Sobre los antebrazos'}]}
 ];
 // Dibujo de cada ejercicio, de dibujos.js. Todos comparten estilo; al añadir un ejercicio, dibujar el suyo igual
-var IMG={"Prensa": "prensa", "Hip thrust en máquina": "hipmaq", "Extensión de pierna": "extension", "Gemelo en máquina": "gemelo", "Salto vertical": "salto-vertical", "Curl femoral tumbado": "curl-femoral", "Sentadilla búlgara sin peso": "bulgara0", "Extensión de espalda sin peso": "hipercruz", "Bicho muerto": "bicho", "Contractora con antebrazos": "pecdeck", "Elevación lateral en máquina": "latmaq", "Rodillas al pecho en paralelas": "paralelas", "Plancha de antebrazos": "plancha", "Plancha lateral": "plancha-lat", "Cuello isométrico": "cuelloiso", "Pedaleo suave sin manos": "bici0", "10 s a tope + 50 s suave, sin manos": "bici0", "Pedaleo cómodo sin manos": "bici0", "30 s cuesta arriba + bajar andando": "correr", "Sentadilla profunda con pausa": "sent-profunda", "Pancake sin peso": "pancake0", "Zancada profunda sin peso": "zancada0", "Elevación de rodilla sin peso": "rodilla0", "Mariposa con los codos": "mariposa", "Isquios en el marco de una puerta": "isquios-pared", "Sentadilla goblet profunda con pausa": "goblet-prof", "Sentadilla cosaca con kettlebell": "cosaca-kb", "Cambios de 90/90 con disco": "90-90-disco", "Pancake con disco": "pancake", "Zancada profunda con mancuernas": "zancada-prof", "Elevación de rodilla con kettlebell": "flexor-kb", "Mariposa con discos": "mariposa-disco", "Jefferson curl": "jefferson", "Zancada con giro": "zancada-giro", "Dislocaciones con el cinturón": "dislocaciones", "Sentadilla trasera": "sentadilla", "Sentadilla búlgara con mochila": "bulgara", "Peso muerto rumano": "rumano", "Peso muerto a una pierna con mochila": "una-pierna", "Sentadilla búlgara": "bulgara", "Zancada atrás": "zancada", "Plancha Copenhague": "copenhague", "Plancha Copenhague en una silla firme": "copenhague", "Paseo del granjero": "granjero", "Paseo con garrafas de agua": "granjero", "Press banca": "banca", "Flexiones con pausa abajo": "flexiones", "Dominadas": "dominadas", "Remo invertido bajo una mesa firme": "remo-invertido", "Press landmine a una mano": "landmine", "Flexiones en V (pike)": "pike", "Remo con barra": "remo-barra", "Remo con mochila cargada": "remo-mochila", "Colgarse de la barra": "colgarse", "Retorcer una toalla fuerte": "toalla", "Peso muerto con barra hexagonal": "hexagonal", "Sentadilla frontal o goblet": "frontal", "Sentadilla goblet con mochila": "goblet", "Hip thrust": "hip-thrust", "Hip thrust a una pierna": "puente-una", "Peso muerto a una pierna": "una-pierna", "Curl femoral deslizando los talones": "talones", "Empuje de trineo": "trineo", "Marcha del oso": "oso", "Pallof press": "pallof", "Plancha tocando hombros": "plancha-hombros", "Press militar": "militar", "Remo con apoyo en el pecho": "remo-pecho", "Fondos": "fondos", "Fondos entre dos sillas firmes": "fondos", "Dominadas supinas": "supinas", "Remo invertido con agarre supino": "remo-invertido", "Face pull o aperturas con banda": "face-pull", "Y-T-W boca abajo en el suelo": "ytw", "Salto al cajón": "cajon", "Sentadilla con salto": "sent-salto", "Salto horizontal": "salto-horizontal", "Salto lateral de patinador": "patinador", "Saltos pogo": "pogo", "Saltos laterales": "salto-lateral", "Pase de pecho con balón medicinal": "pase-pecho", "Flexión explosiva con manos en alto": "flexion-alta", "Flexiones pliométricas": "flexion-plio", "Balón medicinal al suelo": "balon-suelo", "Sprawl explosivo": "sprawl", "Lanzamiento rotacional a la pared": "rotacional", "Entrada de derribo explosiva": "derribo", "Flexiones con palmada": "flexion-plio", "Balón por encima de la cabeza": "balon-cabeza", "Salto vertical con brazos": "salto-vertical", "Ritmo al que puedes hablar": "bici", "Correr suave o andar en cuesta": "correr", "Calentar trotando": "correr", "4 min fuerte + 3 min suave": "correr", "Vuelta a la calma": "correr", "Calentar suave": "airbike", "10 s a tope + 50 s suave": "airbike", "10 s de sprawls a tope + 50 s andando": "sprawl", "Gato-vaca": "gato", "Cambios de 90/90": "90-90", "Sentadilla cosaca": "cosaca", "Giros torácicos a cuatro patas": "giros", "Puente de hombros": "puente", "90/90 inclinado hacia delante": "90-90-inclinado", "Rana": "rana", "Paloma": "paloma", "Sentadilla profunda": "sent-profunda", "Isquios tumbado con cinturón": "isquios", "Flexor de cadera en la pared": "flexor-pared", "Mariposa": "mariposa", "Torsión tumbado": "torsion", "Dorsal colgado o en un marco": "colgarse", "Pecho en el marco de la puerta": "pecho-marco", "Enhebrar la aguja": "aguja", "Muñecas en el suelo": "munecas"};
+var IMG={"Zancada con salto": "zancada-salto", "Golpes rectos con giro": "golpes-giro", "Prensa": "prensa", "Hip thrust en máquina": "hipmaq", "Extensión de pierna": "extension", "Gemelo en máquina": "gemelo", "Salto vertical": "salto-vertical", "Curl femoral tumbado": "curl-femoral", "Sentadilla búlgara sin peso": "bulgara0", "Extensión de espalda sin peso": "hipercruz", "Bicho muerto": "bicho", "Contractora con antebrazos": "pecdeck", "Elevación lateral en máquina": "latmaq", "Rodillas al pecho en paralelas": "paralelas", "Plancha de antebrazos": "plancha", "Plancha lateral": "plancha-lat", "Cuello isométrico": "cuelloiso", "Pedaleo suave sin manos": "bici0", "10 s a tope + 50 s suave, sin manos": "bici0", "Pedaleo cómodo sin manos": "bici0", "30 s cuesta arriba + bajar andando": "correr", "Sentadilla profunda con pausa": "sent-profunda", "Pancake sin peso": "pancake0", "Zancada profunda sin peso": "zancada0", "Elevación de rodilla sin peso": "rodilla0", "Mariposa con los codos": "mariposa", "Isquios en el marco de una puerta": "isquios-pared", "Sentadilla goblet profunda con pausa": "goblet-prof", "Sentadilla cosaca con kettlebell": "cosaca-kb", "Cambios de 90/90 con disco": "90-90-disco", "Pancake con disco": "pancake", "Zancada profunda con mancuernas": "zancada-prof", "Elevación de rodilla con kettlebell": "flexor-kb", "Mariposa con discos": "mariposa-disco", "Jefferson curl": "jefferson", "Zancada con giro": "zancada-giro", "Dislocaciones con el cinturón": "dislocaciones", "Sentadilla trasera": "sentadilla", "Sentadilla búlgara con mochila": "bulgara", "Peso muerto rumano": "rumano", "Peso muerto a una pierna con mochila": "una-pierna", "Sentadilla búlgara": "bulgara", "Zancada atrás": "zancada", "Plancha Copenhague": "copenhague", "Plancha Copenhague en una silla firme": "copenhague", "Paseo del granjero": "granjero", "Paseo con garrafas de agua": "granjero", "Press banca": "banca", "Flexiones con pausa abajo": "flexiones", "Dominadas": "dominadas", "Remo invertido bajo una mesa firme": "remo-invertido", "Press landmine a una mano": "landmine", "Flexiones en V (pike)": "pike", "Remo con barra": "remo-barra", "Remo con mochila cargada": "remo-mochila", "Colgarse de la barra": "colgarse", "Retorcer una toalla fuerte": "toalla", "Peso muerto con barra hexagonal": "hexagonal", "Sentadilla frontal o goblet": "frontal", "Sentadilla goblet con mochila": "goblet", "Hip thrust": "hip-thrust", "Hip thrust a una pierna": "puente-una", "Peso muerto a una pierna": "una-pierna", "Curl femoral deslizando los talones": "talones", "Empuje de trineo": "trineo", "Marcha del oso": "oso", "Pallof press": "pallof", "Plancha tocando hombros": "plancha-hombros", "Press militar": "militar", "Remo con apoyo en el pecho": "remo-pecho", "Fondos": "fondos", "Fondos entre dos sillas firmes": "fondos", "Dominadas supinas": "supinas", "Remo invertido con agarre supino": "remo-invertido", "Face pull o aperturas con banda": "face-pull", "Y-T-W boca abajo en el suelo": "ytw", "Salto al cajón": "cajon", "Sentadilla con salto": "sent-salto", "Salto horizontal": "salto-horizontal", "Salto lateral de patinador": "patinador", "Saltos pogo": "pogo", "Saltos laterales": "salto-lateral", "Pase de pecho con balón medicinal": "pase-pecho", "Flexión explosiva con manos en alto": "flexion-alta", "Flexiones pliométricas": "flexion-plio", "Balón medicinal al suelo": "balon-suelo", "Sprawl explosivo": "sprawl", "Lanzamiento rotacional a la pared": "rotacional", "Entrada de derribo explosiva": "derribo", "Flexiones con palmada": "flexion-plio", "Balón por encima de la cabeza": "balon-cabeza", "Salto vertical con brazos": "salto-vertical", "Ritmo al que puedes hablar": "bici", "Correr suave o andar en cuesta": "correr", "Calentar trotando": "correr", "4 min fuerte + 3 min suave": "correr", "Vuelta a la calma": "correr", "Calentar suave": "airbike", "10 s a tope + 50 s suave": "airbike", "10 s de sprawls a tope + 50 s andando": "sprawl", "Gato-vaca": "gato", "Cambios de 90/90": "90-90", "Sentadilla cosaca": "cosaca", "Giros torácicos a cuatro patas": "giros", "Puente de hombros": "puente", "90/90 inclinado hacia delante": "90-90-inclinado", "Rana": "rana", "Paloma": "paloma", "Sentadilla profunda": "sent-profunda", "Isquios tumbado con cinturón": "isquios", "Flexor de cadera en la pared": "flexor-pared", "Mariposa": "mariposa", "Torsión tumbado": "torsion", "Dorsal colgado o en un marco": "colgarse", "Pecho en el marco de la puerta": "pecho-marco", "Enhebrar la aguja": "aguja", "Muñecas en el suelo": "munecas"};
 function fotos(n,t){ var g=(window.DIBUJOS||{})[t?H.dibujo(t):IMG[n]||(H.clave({n:n}).slice(0,2)!=='n:'?H.dibujo(H.clave({n:n})):'mancuerna')]; return g?['data:image/svg+xml,'+encodeURIComponent(g)]:[]; }
 var VIEJOS={'movi-flex':{t:'Flexibilidad de noche',b:'movi',min:15}};
 var POR={}; ENTRENOS.forEach(function(e){ POR[e.id]=e; }); var FIJOS=ENTRENOS.slice();
@@ -337,7 +335,7 @@ function detalle(E){
   var top=el('div','fdt'), a=el('div'); a.appendChild(el('h3','',E.t)); a.appendChild(el('p','',E.foco+' · '+E.min+' min')); top.appendChild(a);
   if(conCasa) top.appendChild(grupo([[false,'Gimnasio'],[true,'En casa']],casa,function(v){ st.casa=v; save(); pinta(); },'Dónde entrenas','fseg'));
   det.appendChild(top);
-  if(E.antes){ var P=POR[E.antes], q=bt('fantes',null,function(){ abre(P); }); q.innerHTML=svg(BLOQUES.plio.ico); q.appendChild(el('span','','Antes: pliometría, '+P.t.toLowerCase()+' ('+P.min+' min)')); q.appendChild(el('b','','Abrir')); det.appendChild(q); }
+  if(E.antes){ var P=POR[E.antes], q=bt('fantes',null,function(){ abre(P); }); q.innerHTML=svg(BLOQUES.plio.ico); q.appendChild(el('span','','Antes: '+P.t+' ('+P.min+' min)')); q.appendChild(el('b','','Abrir')); det.appendChild(q); }
   if(E.timer) det.appendChild(bt('btn ftimer','Abrir en el timer',function(){ alTimer(E); }));
   if(filaRon(E)>=0){ var m=marcados(E).length, N=E.ej[filaRon(E)].s, c=el('div','fcont'), c1=el('div','fhoy'); c1.appendChild(el('b','',String(m))); c1.appendChild(el('span','','de '+N+' intervalos')); c.appendChild(c1);
     [[sumaRon(E.id,lunes()),'esta semana'],[sumaRon(E.id),'en total']].forEach(function(x){ var q=el('div'); q.appendChild(el('b','',String(x[0]))); q.appendChild(el('span','',x[1])); c.appendChild(q); }); det.appendChild(c); }
@@ -349,7 +347,7 @@ function detalle(E){
     li.appendChild(inf);
     function toca(j){ var id=k+'.'+j, v=!h.ok[id]; if(v){ if(!h.ini) h.ini=Date.now(); h.ok[id]=1; } else delete h.ok[id]; h.at=Date.now(); return v; }
     function marca(id,j){ var on=!!h.ok[id], s=bt('fs',on?'✓':un?'':(e.s>1?String(j+1):''),null); if(on) hechas++; s.setAttribute('aria-pressed',String(on)); s.setAttribute('aria-label',e.n+', '+(e.ron?'intervalo '+(j+1):e.s>1?'serie '+(j+1):'hecho')); s.dataset.s=id;
-      s.onclick=function(){ if(un&&!h.ok[id]) fija(id,j); var v=toca(j); save(); if(v){ if(e.seg) aguanta(e); else if(e.desc&&j<ns-1||e.desc&&i<E.ej.length-1) cuenta(e.desc,'Descanso'); } pinta(); var y=det.querySelector('[data-s="'+id+'"]'); if(y) y.focus({preventScroll:true}); }; return s; }
+      s.onclick=function(){ if(un&&!h.ok[id]) fija(id,j); var v=toca(j); save(); if(v){ if(e.seg) aguanta(e,j===ns-1&&i===E.ej.length-1); else if(e.desc&&j<ns-1||e.desc&&i<E.ej.length-1) cuenta(e.desc,'Descanso'); } pinta(); var y=det.querySelector('[data-s="'+id+'"]'); if(y) y.focus({preventScroll:true}); }; return s; }
     if(!un){ var act=el('div','fac'), ss=el('div','fss'); for(var j=0;j<e.s;j++) ss.appendChild(marca(k+'.'+j,j)); act.appendChild(ss); li.appendChild(act); }
     else {
       // una fila por serie: lo de la última vez, kilos, repeticiones y hecho
@@ -366,6 +364,7 @@ function detalle(E){
   det.appendChild(ol);
   if(E.b==='movi'&&conKg(E)) det.appendChild(el('p','fnota','Empieza ligero y sube peso solo si llegas igual de abajo. Tiene que tirar, no doler.'));
   else if(E.b==='pesas') det.appendChild(el('p','fnota','Si repites lo de la última vez, marca la serie y ya: los números en gris se apuntan solos.'+(E.hv?'':' RPE 7 es dejarte unas 3 repeticiones; RPE 8, unas 2.')));
+  else if(E.seq) det.appendChild(el('p','fnota','El timer cuenta 3 min para calentar y luego te va diciendo ejercicio y serie. Si pierdes velocidad antes de los 30 s, para y sigue en la siguiente.'));
   else if(E.ej.some(function(e){ return e.seg; })) det.appendChild(el('p','fnota','Toca una serie para empezar la cuenta atrás. Tiene que tirar, no doler.'));
   var pie=el('div','fpie'); pie.appendChild(bt('btn fbig',hechas===0?'Marcar como hecho':hechas>=total?'Terminar entreno':'Terminar ('+hechas+' de '+total+')',function(){ termina(E,casa&&conCasa); }));
   if(hechas) pie.appendChild(bt('btn ghost','Vaciar',function(){ delete st.hoy[E.id]; save(); para(); pinta(); }));
@@ -485,7 +484,7 @@ function pintaH(cu,con,msg){ cu.textContent=''; var av=function(t,mal){ var p=el
 /* ---------- cuenta atrás de descansos y estiramientos ---------- */
 var cd=null, iv=null;
 function cuenta(s,t,sig){ clearInterval(iv); cd={fin:Date.now()+s*1000,s:s,t:t,sig:sig,ult:9}; barra.hidden=false; barra.querySelector('.fmas').hidden=t!=='Descanso'; iv=setInterval(tic,200); try{ beep(1,.01); }catch(e){} tic(); }
-function aguanta(e){ if(e.seg>=240){ cuenta(e.seg,e.n); return; } var otro=e.lado?function(){ cuenta(5,'Cambia de lado',function(){ cuenta(e.seg,'Segundo lado'); }); }:null; cuenta(5,'Colócate',function(){ cuenta(e.seg,e.lado?'Primer lado':'Aguanta',otro); }); }
+function aguanta(e,ult){ if(e.seg>=240){ cuenta(e.seg,e.n); return; } var des=e.desc&&!ult?function(){ cuenta(e.desc,'Descanso'); }:null, otro=e.lado?function(){ cuenta(5,'Cambia de lado',function(){ cuenta(e.seg,'Segundo lado',des); }); }:des; cuenta(5,'Colócate',function(){ cuenta(e.seg,e.lado?'Primer lado':e.desc===30&&e.seg===30?'¡Dale!':'Aguanta',otro); }); }
 function tic(){ if(!cd) return; var q=(cd.fin-Date.now())/1000, c=Math.ceil(q); barra.children[0].firstChild.style.width=Math.max(0,Math.min(100,(1-q/cd.s)*100))+'%'; barra.children[1].textContent=fmt(q); barra.children[2].textContent=cd.t;
   if(c<=3&&c>0&&c!==cd.ult){ cd.ult=c; beep(520,.08); } if(q<=0) sigue(); }
 function sigue(){ var s=cd&&cd.sig; beep(880,.35); if(s) s(); else para(); }
@@ -495,17 +494,21 @@ barra.querySelector('.fmas').onclick=function(){ if(cd){ cd.fin+=15e3; cd.s+=15;
 
 /* ---------- pasar un cardio al timer de rounds ---------- */
 function alTimer(E){ if(T.run){ toast('El timer ya está en marcha'); location.hash='timer'; return; }
-  T.work=E.timer[0]; T.rest=E.timer[1]; T.rounds=E.timer[2]; T.warm=E.timer[3]||0; T.cool=E.timer[4]||0; T.src=E.id; T.done=[]; T.phase='idle'; T.round=1; tSeg('tsWork',WORKS,'work'); tSeg('tsRest',RESTS,'rest'); tPaint(); location.hash='timer'; toast(E.t+' listo: dale a Empezar'); }
+  T.work=E.timer[0]; T.rest=E.timer[1]; T.rounds=E.timer[2]; T.warm=E.timer[3]||0; T.cool=E.timer[4]||0; T.src=E.id; T.seq=!!E.seq; T.done=[]; T.phase='idle'; T.round=1; tSeg('tsWork',WORKS,'work'); tSeg('tsRest',RESTS,'rest'); tPaint(); location.hash='timer'; toast(E.t+' listo: dale a Empezar'); }
 
 // el timer avisa de cada tramo completado (no de los saltados) y aquí se marca solo
+// en qué ejercicio y serie cae cada round
+function tramo(E,r){ for(var i=0;i<E.ej.length;i++){ var e=E.ej[i]; if(r<=e.s){ var c=st.casa&&e.casa; return {k:i+(c?'c':'')+'.'+(r-1),n:c?e.casa.n:e.n,j:r,s:e.s}; } r-=e.s; } return null; }
+window.fisicoAhora=function(){ var E=POR[T.src]; if(!E||!E.seq||T.phase==='idle'||T.phase==='done') return ''; var x=tramo(E,T.phase==='rest'?T.round+1:T.round); return x?(T.phase==='rest'?'Luego: ':T.phase==='prep'?'Primero: ':'')+x.n+', serie '+x.j+' de '+x.s:''; };
 window.fisicoTimer=function(fase,ronda){ var E=POR[T.src]; if(!E) return; var h=curso(E.id), i=filaRon(E); h.at=Date.now();
   if(fase==='start'){ h.ok={}; h.ini=Date.now(); }
+  else if(E.seq){ if(fase==='work'){ var tr=tramo(E,ronda); if(tr) h.ok[tr.k]=1; } }
   else if(fase==='prep'&&T.warm) h.ok['0.0']=1;
   else if(fase==='work') h.ok[(i<0?0:i)+'.'+(i<0?0:ronda-1)]=1;
   else if(fase==='cool') h.ok[(E.ej.length-1)+'.0']=1;
   save();
   var acaba=fase==='done'||fase==='cool'||(fase==='work'&&ronda>=T.rounds&&!T.cool);
-  if(acaba){ if(i<0?h.ok['0.0']:marcados(E).length) termina(E,!!st.casa&&E.ej.some(function(e){ return e.casa; })); else { delete st.hoy[E.id]; save(); } } };
+  if(acaba){ if(E.seq?Object.keys(h.ok).length:i<0?h.ok['0.0']:marcados(E).length) termina(E,!!st.casa&&E.ej.some(function(e){ return e.casa; })); else { delete st.hoy[E.id]; save(); } } };
 
 addEventListener('hashchange',function(){ if(location.hash==='#fisico'){ pinta(); auto(); } });
 pinta(); setTimeout(auto,1500);
