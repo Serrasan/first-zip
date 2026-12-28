@@ -72,11 +72,11 @@ var ENTRENOS=[
     {n:'Face pull o aperturas con banda',s:3,r:'15',desc:60,casa:{n:'Y-T-W boca abajo en el suelo',r:'10'}}]},
 
   // Pliometría: 30 s de ejercicio y 30 s de descanso, con 3, 4 y 5 series. seq: el timer recorre los ejercicios en orden
-  {id:'plio-sup-a',b:'plio',seq:1,t:'Plio torso 1',min:15,foco:'Empuje. Va con un día de pierna',timer:[30,30,12,180,0],ej:[
+  {id:'plio-sup-a',b:'plio',seq:1,sgt:1,mano:1,t:'Plio torso 1',min:15,foco:'Empuje. Va con un día de pierna',timer:[30,30,12,180,0],ej:[
     {n:'Flexiones pliométricas',s:3,seg:30,nota:'Las manos se despegan. Rodillas al suelo antes que perder velocidad',desc:30},
     {n:'Pase de pecho con balón medicinal',s:4,seg:30,nota:'Lo más rápido que puedas',desc:30,casa:{n:'Flexión explosiva con manos en alto',seg:30}},
     {n:'Balón medicinal al suelo',s:5,seg:30,nota:'Con todo el cuerpo',desc:30,casa:{n:'Sprawl explosivo',seg:30}}]},
-  {id:'plio-sup-b',b:'plio',seq:1,t:'Plio torso 2',min:15,foco:'Giro y lanzamiento. Va con un día de pierna',timer:[30,30,12,180,0],ej:[
+  {id:'plio-sup-b',b:'plio',seq:1,sgt:1,mano:1,t:'Plio torso 2',min:15,foco:'Giro y lanzamiento. Va con un día de pierna',timer:[30,30,12,180,0],ej:[
     {n:'Flexiones con palmada',s:3,seg:30,nota:'Si no llegas a la palmada, solo despega',desc:30},
     {n:'Lanzamiento rotacional a la pared',s:4,seg:30,nota:'Gira desde la cadera. Cambia de lado en cada serie',desc:30,casa:{n:'Golpes rectos con giro',seg:30,nota:'Gira cadera y hombro en cada golpe'}},
     {n:'Balón por encima de la cabeza',s:5,seg:30,nota:'Lanza largo, brazos rápidos',desc:30,casa:{n:'Flexión explosiva con manos en alto',seg:30}}]},
@@ -314,8 +314,8 @@ function pintaBloques(){ var bs=el('div','fbs'); bs.setAttribute('role','group')
 
 /* ---------- Entrenos ---------- */
 var det;
-function vEntrenos(){ vista.appendChild(grupo([[false,'Todos los entrenos'],[true,'Sin agarre']],!!st.sg,function(v){ st.sg=v; save(); pinta(); },'Qué entrenos ver','fsg')); if(st.sg) vista.appendChild(el('p','fnota fsgn','Solo entrenos que no te hacen cerrar la mano. Elige el que quieras, en el orden que quieras. Si algo te molesta en el dedo, sáltalo.')); vista.appendChild(pintaBloques()); var b=st.b, lista=ENTRENOS.filter(function(e){ return e.b===b&&(st.sg?e.sg||e.sgt:!e.sg); }), sel=lista.some(function(e){ return e.id===st.sel[b]; })?st.sel[b]:lista[0].id, cu=el('div','fcuerpo'), ses=el('div','fses'), mix=lista.some(function(e){ return e.hv; }); ses.setAttribute('role','group'); ses.setAttribute('aria-label','Entrenos');
-  lista.forEach(function(e,i){ if(mix&&(!i||!!lista[i-1].hv!==!!e.hv)) ses.appendChild(el('h4','fgr',e.hv?'Mis rutinas':'First Sip')); var x=bt('fsb',null,function(){ st.sel[b]=e.id; save(); pinta(); }); x.setAttribute('aria-pressed',String(e.id===sel)); x.appendChild(el('b','',e.t)); var u=ultimo(e.id); x.appendChild(el('span','',e.min+' min · '+(u?hace(u.at):'sin hacer'))); ses.appendChild(x); });
+function vEntrenos(){ vista.appendChild(grupo([[false,'Todos los entrenos'],[true,'Sin agarre']],!!st.sg,function(v){ st.sg=v; save(); pinta(); },'Qué entrenos ver','fsg')); if(st.sg) vista.appendChild(el('p','fnota fsgn','Entrenos que no te hacen cerrar la mano. Los que sí la cargan lo avisan. Elige el que quieras, en el orden que quieras. Si algo te molesta en el dedo, sáltalo.')); vista.appendChild(pintaBloques()); var b=st.b, lista=ENTRENOS.filter(function(e){ return e.b===b&&(st.sg?e.sg||e.sgt:!e.sg); }), sel=lista.some(function(e){ return e.id===st.sel[b]; })?st.sel[b]:lista[0].id, cu=el('div','fcuerpo'), ses=el('div','fses'), mix=lista.some(function(e){ return e.hv; }); ses.setAttribute('role','group'); ses.setAttribute('aria-label','Entrenos');
+  lista.forEach(function(e,i){ if(mix&&(!i||!!lista[i-1].hv!==!!e.hv)) ses.appendChild(el('h4','fgr',e.hv?'Mis rutinas':'First Sip')); var x=bt('fsb',null,function(){ st.sel[b]=e.id; save(); pinta(); }); x.setAttribute('aria-pressed',String(e.id===sel)); x.appendChild(el('b','',e.t)); var u=ultimo(e.id); x.appendChild(el('span','',e.min+' min · '+(st.sg&&e.mano?'carga la mano':u?hace(u.at):'sin hacer'))); ses.appendChild(x); });
   det=el('div','fdet'); cu.appendChild(ses); cu.appendChild(det); if(b==='movi'&&!st.sg) vista.appendChild(pauta()); vista.appendChild(cu); detalle(POR[sel]); var a=ses.querySelector('[aria-pressed="true"]'); if(a&&ses.scrollWidth>ses.clientWidth) ses.scrollLeft=a.offsetLeft-ses.offsetLeft-60; }
 /* pauta de cadera: 8 semanas. El inicio va en st.plan.cad (un lunes), así se guarda con el plan */
 var PAUTA=[['movi-cadera',1],['movi-cadera-b',1],['movi-cadera-c',2]];
@@ -335,6 +335,7 @@ function detalle(E){
   var top=el('div','fdt'), a=el('div'); a.appendChild(el('h3','',E.t)); a.appendChild(el('p','',E.foco+' · '+E.min+' min')); top.appendChild(a);
   if(conCasa) top.appendChild(grupo([[false,'Gimnasio'],[true,'En casa']],casa,function(v){ st.casa=v; save(); pinta(); },'Dónde entrenas','fseg'));
   det.appendChild(top);
+  if(st.sg&&E.mano) det.appendChild(el('p','fav mal','Esta carga la mano. Con el dedo mal, déjala para cuando se te cure.'));
   if(E.antes){ var P=POR[E.antes], q=bt('fantes',null,function(){ abre(P); }); q.innerHTML=svg(BLOQUES.plio.ico); q.appendChild(el('span','','Antes: '+P.t+' ('+P.min+' min)')); q.appendChild(el('b','','Abrir')); det.appendChild(q); }
   if(E.timer) det.appendChild(bt('btn ftimer','Abrir en el timer',function(){ alTimer(E); }));
   if(filaRon(E)>=0){ var m=marcados(E).length, N=E.ej[filaRon(E)].s, c=el('div','fcont'), c1=el('div','fhoy'); c1.appendChild(el('b','',String(m))); c1.appendChild(el('span','','de '+N+' intervalos')); c.appendChild(c1);
