@@ -164,6 +164,11 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
 .fgc{margin:0 0 12px;font-size:14.5px;color:var(--muted)}.fgc b{display:block;color:var(--ink);font:800 17px/1.25 var(--f-display)}
 @media (max-width:640px){.fli{gap:10px}.fnm{width:30px;font-size:21px}.fej .fgru{padding:12px 10px;margin-inline:-6px}}
 
+/* pliometría: nivel e intensidad */
+.fnv{display:flex;flex-direction:column;gap:8px;margin:2px 0 4px}.fnv p{margin:0;font-size:15px;color:var(--muted);max-width:62ch}.fnv .seg{align-self:flex-start}.fnv .segb{text-transform:none;letter-spacing:0;font-size:15px;min-height:44px}
+.fint{display:flex;align-items:flex-end;gap:3px;font-size:14px;font-weight:600;color:var(--ink);margin:2px 0}.fint i{width:5px;border-radius:1px;background:#c9c5ab}.fint i:nth-child(1){height:6px}.fint i:nth-child(2){height:10px}.fint i:nth-child(3){height:14px;margin-right:5px}.fint.i1 i:nth-child(1),.fint.i2 i:nth-child(-n+2),.fint.i3 i{background:var(--gold-hi)}
+@media (max-width:640px){.fnv .seg{width:100%;display:flex}.fnv .segb{flex:1;padding-inline:6px}}
+
 /* ===== Móvil: dedos, lectura y barra de abajo (el PC no cambia) ===== */
 .tico,.lmv{display:none}
 @media (max-width:640px){
