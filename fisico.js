@@ -337,35 +337,20 @@ function detalle(E){
   if(E.timer) det.appendChild(bt('btn ftimer','Abrir en el timer',function(){ alTimer(E); }));
   if(filaRon(E)>=0){ var m=marcados(E).length, N=E.ej[filaRon(E)].s, c=el('div','fcont'), c1=el('div','fhoy'); c1.appendChild(el('b','',String(m))); c1.appendChild(el('span','','de '+N+' intervalos')); c.appendChild(c1);
     [[sumaRon(E.id,lunes()),'esta semana'],[sumaRon(E.id),'en total']].forEach(function(x){ var q=el('div'); q.appendChild(el('b','',String(x[0]))); q.appendChild(el('span','',x[1])); c.appendChild(q); }); det.appendChild(c); }
-  var ol=el('ol','fej'), total=0, hechas=0;
-  E.ej.forEach(function(e0,i){
-    var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc,ron:e0.ron},e0.casa):e0, k=i+(alt&&!e0.ron?'c':''), un=(E.b==='pesas'||e.kg)&&!e.ron?unidad(e):null; if(e.ron) e=Object.assign({},e,{s:Math.max.apply(null,[e.s].concat(marcados(E)))}); var ns=un&&h.v[k+'.n']||e.s; total+=ns;
-    var li=el('li',e.ron?'ron':un?'tab':e.s>1?'k':''), inf=el('div','fin'); inf.appendChild(el('b','',e.n)); var l2=el('span','fpr'); l2.appendChild(el('strong','',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e))); if(e.nota) l2.appendChild(document.createTextNode(' · '+e.nota)); inf.appendChild(l2);
-    var fo=fotos(e.n,e.t); if(fo.length){ var th=bt('fth',null,function(){ ver(e,fo,th); }), im=el('img'); th.setAttribute('aria-label','Ver cómo se hace y tus últimas veces: '+e.n); im.alt=''; im.loading='lazy'; im.width=84; im.height=60; im.src=fo[0]; th.appendChild(im); li.appendChild(th); }
-    li.appendChild(inf);
-    function toca(j){ var id=k+'.'+j, v=!h.ok[id]; if(v){ if(!h.ini) h.ini=Date.now(); h.ok[id]=1; } else delete h.ok[id]; h.at=Date.now(); return v; }
-    function marca(id,j){ var on=!!h.ok[id], s=bt('fs',on?'✓':un?'':(e.s>1?String(j+1):''),null); if(on) hechas++; s.setAttribute('aria-pressed',String(on)); s.setAttribute('aria-label',e.n+', '+(e.ron?'intervalo '+(j+1):e.s>1?'serie '+(j+1):'hecho')); s.dataset.s=id;
-      s.onclick=function(){ if(un&&!h.ok[id]) fija(id,j); var v=toca(j); save(); if(v){ if(e.seg) aguanta(e,j===ns-1&&i===E.ej.length-1); else if(e.desc&&j<ns-1||e.desc&&i<E.ej.length-1) cuenta(e.desc,'Descanso'); } pinta(); var y=det.querySelector('[data-s="'+id+'"]'); if(y) y.focus({preventScroll:true}); }; return s; }
-    if(!un){ var act=el('div','fac'), ss=el('div','fss'); for(var j=0;j<e.s;j++) ss.appendChild(marca(k+'.'+j,j)); act.appendChild(ss); li.appendChild(act); }
-    else {
-      // una fila por serie: lo de la última vez, kilos, repeticiones y hecho
-      var ant=(veces(e)[0]||{ss:[]}).ss, kg=!!e.kg, tb=el('div','ftb'+(kg?'':' sk')), hd=el('div','ftr fth2'); ['Serie','Última vez'].concat(kg?['kg']:[],[un==='m'?'metros':un==='s'?'seg':'reps',''] ).forEach(function(x){ hd.appendChild(el('span','',x)); }); tb.appendChild(hd);
-      var suger=function(j,c){ var p=c==='k'?'k':un; for(var z=j-1;z>=0;z--){ var o=h.v[k+'.'+z]; if(o&&o[c]!=null&&o[c]!==''){ if(c==='k'||un!=='r') return o[c]; break; } } var y=ant[j]||ant[ant.length-1]; if(y&&y[p]) return y[p]; if(e.pl&&(e.pl[j]||{})[p]) return e.pl[j][p]; return c==='c'?plan1(e)||'':''; };
-      var fija=function(id,j){ var o=h.v[id]=h.v[id]||{}; ['k','c'].forEach(function(c){ if((c==='c'||kg)&&(o[c]==null||o[c]==='')){ var g=suger(j,c); if(g!=='') o[c]=String(g); } }); };
-      for(var j2=0;j2<ns;j2++) (function(j){ var id=k+'.'+j, o=h.v[id]||{}, r=el('div','ftr'+(h.ok[id]?' ok':'')); r.appendChild(el('span','fnu',String(j+1))); r.appendChild(el('span','fan',serieTxt(ant[j])));
-        (kg?['k','c']:['c']).forEach(function(c){ var x=el('input','fin2'); x.type='text'; x.inputMode=c==='k'?'decimal':'numeric'; x.id='v-'+E.id+'-'+id.replace('.','-')+c; x.maxLength=6; x.autocomplete='off'; x.value=o[c]!=null?String(o[c]).replace('.',','):''; x.placeholder=String(suger(j,c)).replace('.',',')||'–'; x.setAttribute('aria-label',(c==='k'?'Kilos':un==='m'?'Metros':un==='s'?'Segundos':'Repeticiones')+' de '+e.n+', serie '+(j+1));
-          x.onfocus=function(){ x.select(); }; x.oninput=function(){ var v=h.v[id]=h.v[id]||{}; v[c]=x.value.replace(/[^0-9.,]/g,'').replace(',','.'); if(!h.ini) h.ini=Date.now(); h.at=Date.now(); save(); pendiente=true; }; x.onkeydown=function(q){ if(q.key==='Enter') x.blur(); }; x.onblur=function(q){ if(pendiente){ var a=q.relatedTarget; if(a&&det.contains(a)){ if(a.classList.contains('fin2')) return; setTimeout(function(){ if(pendiente) pinta(); },250); } else setTimeout(pinta,0); } }; r.appendChild(x); });
-        r.appendChild(marca(id,j)); tb.appendChild(r); })(j2);
-      var ma=el('div','fmm'); ma.appendChild(bt('fmb','+ Serie',function(){ h.v[k+'.n']=ns+1; h.at=Date.now(); save(); pinta(); })); if(ns>1&&!h.ok[k+'.'+(ns-1)]) ma.appendChild(bt('fmb','− Serie',function(){ h.v[k+'.n']=ns-1; delete h.v[k+'.'+(ns-1)]; save(); pinta(); })); tb.appendChild(ma); li.appendChild(tb); }
-    ol.appendChild(li); });
-  if(E.elige) total=Math.min(total,E.elige*E.ej[0].s);
+  // hoja de solo lectura: dibujo, ejercicio, series, descanso y nota
+  var ol=el('ol','fej');
+  E.ej.forEach(function(e0){
+    var alt=casa&&e0.casa, e=alt?Object.assign({s:e0.s,desc:e0.desc,ron:e0.ron},e0.casa):e0, li=el('li'), inf=el('div','fin'), fo=fotos(e.n,e.t);
+    if(fo.length){ var th=bt('fth',null,function(){ ver(e,fo,th); }), im=el('img'); th.setAttribute('aria-label','Ver el dibujo en grande: '+e.n); im.alt=''; im.loading='lazy'; im.width=84; im.height=60; im.src=fo[0]; th.appendChild(im); li.appendChild(th); }
+    inf.appendChild(el('b','',e.n)); inf.appendChild(el('strong','fdo',(e.s>1&&!e.ron?e.s+' × ':'')+txt(e)));
+    var d=[e.desc?'Descanso '+(e.desc%60===0||e.desc>=120?num(e.desc/60)+' min':e.desc+' s'):'',e.nota||''].filter(Boolean).join('. '); if(d) inf.appendChild(el('span','fpr',d));
+    li.appendChild(inf); ol.appendChild(li); });
   det.appendChild(ol);
   if(E.b==='movi'&&conKg(E)) det.appendChild(el('p','fnota','Empieza ligero y sube peso solo si llegas igual de abajo. Tiene que tirar, no doler.'));
-  else if(E.b==='pesas') det.appendChild(el('p','fnota','Si repites lo de la última vez, marca la serie y ya: los números en gris se apuntan solos.'+(E.hv?'':' RPE 7 es dejarte unas 3 repeticiones; RPE 8, unas 2.')));
+  else if(E.ej.some(function(e){ return /RPE/.test(e.nota||''); })) det.appendChild(el('p','fnota','RPE 7 es dejarte unas 3 repeticiones; RPE 8, unas 2.'));
   else if(E.seq) det.appendChild(el('p','fnota','El timer cuenta 3 min para calentar y luego te va diciendo ejercicio y serie. Si pierdes velocidad antes de los 30 s, para y sigue en la siguiente.'));
-  else if(E.ej.some(function(e){ return e.seg; })) det.appendChild(el('p','fnota','Toca una serie para empezar la cuenta atrás. Tiene que tirar, no doler.'));
-  var pie=el('div','fpie'); pie.appendChild(bt('btn fbig',hechas===0?'Marcar como hecho':hechas>=total?'Terminar entreno':'Terminar ('+hechas+' de '+total+')',function(){ termina(E,casa&&conCasa); }));
-  if(hechas) pie.appendChild(bt('btn ghost','Vaciar',function(){ delete st.hoy[E.id]; save(); para(); pinta(); }));
+  else if(E.b==='movi') det.appendChild(el('p','fnota','Tiene que tirar, no doler.'));
+  var pie=el('div','fpie'); pie.appendChild(bt('btn ghost','Marcar como hecho',function(){ termina(E,casa&&conCasa); }));
   det.appendChild(pie); }
 
 /* ---------- ver el ejercicio en grande, con tus últimas veces ---------- */
@@ -382,7 +367,7 @@ function registro(E,casa){ var h=curso(E.id), algo=Object.keys(h.ok).length, out
     if(ss.length){ var x={n:e.n,ss:ss}; if(e.t) x.t=e.t; out.push(x); } }); return out; }
 function records(ej){ var R=[]; ej.forEach(function(e){ var las=H.LASTRE[H.clave(e)], val=function(s){ return las?(s.k||0):unoRM(s); }, me=null, mv=0; e.ss.forEach(function(s){ var v=val(s); if(v>mv){ mv=v; me=s; } }); if(!me) return; var ant=0, as=null; veces(e).forEach(function(v){ v.ss.forEach(function(s){ var x=val(s); if(x>ant){ ant=x; as=s; } }); }); if(as&&mv>ant+.01) R.push(e.n+': '+serieTxt(me)+' (antes, '+serieTxt(as)+')'); }); return R; }
 function termina(E,casa){ var h=curso(E.id), at=Date.now(), ini=h.ini&&at-h.ini>12e4&&at-h.ini<5*36e5?h.ini:at-E.min*6e4, l={k:at.toString(36)+Math.random().toString(36).slice(2,6),id:E.id,at:at,ini:ini,t:E.t,casa:!!casa}, fr=filaRon(E), tocado=Object.keys(h.ok).length, R=[]; if(fr>=0) l.ron=tocado?marcados(E).length:E.ej[fr].s;
-  if(E.b==='pesas'||conKg(E)){ l.ej=registro(E,casa); R=records(l.ej); }
+  if(tocado&&(E.b==='pesas'||conKg(E))){ l.ej=registro(E,casa); R=records(l.ej); }
   st.log.push(l); if(st.log.length>800) st.log=st.log.slice(-800); delete st.hoy[E.id]; gen++; save(); subir(l); para(); pinta(); var B=BLOQUES[E.b], sem=B.t+': '+semana(E.b)+' de '+B.meta+' esta semana';
   if(!l.ej||!tocado){ toast(E.t+' hecho'+(l.ron?': '+l.ron+' intervalos':'')+'. '+sem); return; }
   cabD(E.t+', hecho'); var n=el('div','fres'), kv=volumen(l.ej); [[Math.round((at-ini)/6e4),'minutos'],[l.ej.reduce(function(t,e){ return t+e.ss.length; },0),'series']].concat(kv?[[miles(kv),'kg movidos']]:[]).forEach(function(x){ var d=el('div'); d.appendChild(el('b','',String(x[0]))); d.appendChild(el('span','',x[1])); n.appendChild(d); }); dlg.appendChild(n);
