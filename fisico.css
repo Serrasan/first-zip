@@ -148,6 +148,9 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
 .fpai.ok{background:var(--ink);border-color:var(--ink);color:#fff}.fpai.ok span{color:#d5daea}
 @media (max-width:640px){.fpau{padding:14px}.fpag{grid-template-columns:minmax(0,1fr);gap:6px}.fpai{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}.fpai span{white-space:nowrap}.fpau>.btn{width:100%}}
 
+.fsg{align-self:flex-start}.fsg .segb{text-transform:none;letter-spacing:0;font-size:15px;min-height:44px}.fsgn{margin:-8px 0 0}
+@media (max-width:640px){.fsg{width:100%;display:flex}.fsg .segb{flex:1;padding-inline:8px}.fsgn{margin:-4px 0 0}}
+
 /* ===== Móvil: dedos, lectura y barra de abajo (el PC no cambia) ===== */
 .tico,.lmv{display:none}
 @media (max-width:640px){

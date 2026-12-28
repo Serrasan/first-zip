@@ -5,6 +5,18 @@
 'use strict';
 // Ejercicio de First Sip → ejercicio de Hevy. tl/hl: versión con lastre. u: qué se apunta si no son repeticiones
 var MAPA={
+  'Prensa':{t:'C7973E0E',h:'Leg Press (Machine)'},
+  'Hip thrust en máquina':{t:'68CE0B9B',h:'Hip Thrust (Machine)'},
+  'Extensión de pierna':{t:'75A4F6C4',h:'Leg Extension (Machine)'},
+  'Gemelo en máquina':{t:'E05C2C38',h:'Standing Calf Raise (Machine)'},
+  'Contractora con antebrazos':{t:'9DCE2D64',h:'Butterfly (Pec Deck)'},
+  'Elevación lateral en máquina':{t:'D5D0354D',h:'Lateral Raise (Machine)'},
+  'Plancha de antebrazos':{t:'C6C9B8A0',h:'Plank'},
+  'Plancha lateral':{t:'E3EDA509',h:'Side Plank'},
+  'Bicho muerto':{t:'D8911FC4',h:'Dead Bug'},
+  'Rodillas al pecho en paralelas':{t:'98237BA2',h:'Knee Raise Parallel Bars'},
+  'Extensión de espalda sin peso':{t:'4F5866F8',h:'Back Extension (Hyperextension)'},
+  'Curl femoral tumbado':{t:'B8127AD1',h:'Lying Leg Curl (Machine)'},
   'Sentadilla trasera':{t:'D04AC939',h:'Squat (Barbell)'},
   'Peso muerto rumano':{t:'2B4B7310',h:'Romanian Deadlift (Barbell)'},
   'Sentadilla búlgara':{t:'B5D3A742',h:'Bulgarian Split Squat (Dumbbell)'},
@@ -31,11 +43,12 @@ var MAPA={
   'Remo invertido con agarre supino':{t:'425805F4',h:'Inverted Row'}
 };
 // Entrenos que en Hevy son un solo ejercicio por tiempo
-var TIEMPO={plio:{t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',h:'Pliometria'},movi:{t:'527DA061',h:'Stretching'},zona2:{t:'D8F7F851',h:'Cycling'},intervalos:{t:'AC1BB830',h:'Running'},airbike:{t:'43573BB8',h:'Air Bike'}};
+var TIEMPO={plio:{t:'ee9f4973-fcef-473b-b220-1e9ef78177c1',h:'Pliometria'},movi:{t:'527DA061',h:'Stretching'},zona2:{t:'D8F7F851',h:'Cycling'},intervalos:{t:'AC1BB830',h:'Running'},airbike:{t:'43573BB8',h:'Air Bike'},cardio:{t:'D8F7F851',h:'Cycling'},'sg-cuestas':{t:'AC1BB830',h:'Running'}};
 // La versión con lastre cuenta como el mismo ejercicio en el progreso
 var ALIAS={'023943F1':'29083183','729237D1':'1B2B1E7C','29472BE1':'6FCD7755'}, LASTRE={'29083183':1,'1B2B1E7C':1,'6FCD7755':1};
 // id de Hevy: [nombre en español, nombre en inglés, dibujo]
 var CAT={
+  'C7973E0E':['Prensa de Piernas (Máquina)','Leg Press (Machine)','prensa'],'68CE0B9B':['Hip Thrust (Máquina)','Hip Thrust (Machine)','hipmaq'],'75A4F6C4':['Extensión de Pierna','Leg Extension (Machine)','extension'],'E05C2C38':['Elevación de Gemelos de Pie (Máquina)','Standing Calf Raise (Machine)','gemelo'],'9DCE2D64':['Contractora de Pecho','Butterfly (Pec Deck)','pecdeck'],'D5D0354D':['Elevaciones Laterales (Máquina)','Lateral Raise (Machine)','latmaq'],'C6C9B8A0':['Plancha','Plank','plancha'],'E3EDA509':['Plancha Lateral','Side Plank','plancha-lat'],'D8911FC4':['Bicho Muerto','Dead Bug','bicho'],'98237BA2':['Elevación de Rodillas en Paralelas','Knee Raise Parallel Bars','paralelas'],'4F5866F8':['Hiperextensión','Back Extension (Hyperextension)','hipercruz'],
   '79D0BB3A':['Press de Banca (Barra)','Bench Press (Barbell)','banca'],'3601968B':['Press de Banca (Mancuerna)','Bench Press (Dumbbell)','banca'],'07B38369':['Press de Banca Inclinado (Mancuerna)','Incline Bench Press (Dumbbell)','banca-inclinada'],
   '55E6546F':['Remo Inclinado (Barra)','Bent Over Row (Barbell)','remo-barra'],'08A2974E':['Remo en T','T Bar Row','remo-barra'],'6A8D3193':['Remo en T con Apoyo de Pecho','Chest Supported T Bar Row','remo-pecho'],'F1E57334':['Remo con Mancuerna','Dumbbell Row','remo-mancuerna'],'F1D60854':['Remo Sentado con Cable','Seated Cable Row - Bar Grip','remo-cable'],
   '1B2B1E7C':['Dominada','Pull Up','dominadas'],'729237D1':['Dominada (Con Peso Añadido)','Pull Up (Weighted)','dominadas'],'29083183':['Dominada Supina','Chin Up','supinas'],'023943F1':['Dominada Supina (Con Peso Añadido)','Chin Up (Weighted)','supinas'],'6A6C31A5':['Jalón al Pecho (Cable)','Lat Pulldown (Cable)','jalon'],'D2387AB1':['Jalón con Brazos Rectos (Cable)','Straight Arm Lat Pulldown (Cable)','jalon'],
