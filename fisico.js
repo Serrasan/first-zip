@@ -128,16 +128,13 @@ var ENTRENOS=[
     {n:'Muñecas en el suelo',s:2,seg:30,nota:'Dedos hacia ti, poco peso'}]},
 
   // Sin agarre: para cuando un dedo o una mano no puede cerrar. sg: solo salen con el filtro puesto; sgt: salen siempre
-  {id:'sg-pierna-1',b:'pesas',sg:1,t:'Pierna: empujar',min:75,foco:'Saltos, prensa y cuádriceps',ej:[
-    {n:'Salto horizontal',s:4,r:'4',nota:'Con todo. Clava la caída',desc:90},
-    {n:'Saltos pogo',s:3,r:'15',nota:'Tobillo rígido',desc:60},
+  {id:'sg-pierna-1',b:'pesas',sg:1,antes:'plio-sup-a',t:'Pierna: empujar',min:60,foco:'Prensa, glúteo y cuádriceps',ej:[
     {n:'Prensa',s:5,r:'6',nota:'Baja en 3 s. Seguros, con la mano buena',kg:1,desc:150},
     {n:'Hip thrust en máquina',s:4,r:'8',nota:'2 s arriba. Pide que te carguen',kg:1,desc:120},
     {n:'Extensión de pierna',s:4,r:'12',nota:'Superserie A1. Brazos cruzados',kg:1,desc:0},
     {n:'Gemelo en máquina',s:4,r:'12',nota:'Superserie A2. Carga en los hombros',kg:1,desc:60},
     {n:'Plancha Copenhague',s:3,seg:30,lado:1,nota:'Sobre el antebrazo',desc:60}]},
-  {id:'sg-pierna-2',b:'pesas',sg:1,t:'Pierna: isquios y glúteo',min:70,foco:'Saltos, femoral y búlgara',ej:[
-    {n:'Salto vertical',s:5,r:'4',nota:'Máxima altura en cada uno',desc:90},
+  {id:'sg-pierna-2',b:'pesas',sg:1,antes:'plio-sup-b',t:'Pierna: isquios y glúteo',min:55,foco:'Femoral, búlgara y espalda baja',ej:[
     {n:'Curl femoral tumbado',s:5,r:'8',nota:'Brazos colgando',kg:1,desc:120},
     {n:'Sentadilla búlgara sin peso',s:4,r:'15',lado:1,nota:'Baja en 3 s, 1 s abajo',desc:120},
     {n:'Extensión de espalda sin peso',s:4,r:'15',nota:'Superserie A1. Brazos cruzados, 2 s arriba',desc:0},
@@ -336,7 +333,7 @@ function detalle(E){
   if(conCasa) top.appendChild(grupo([[false,'Gimnasio'],[true,'En casa']],casa,function(v){ st.casa=v; save(); pinta(); },'Dónde entrenas','fseg'));
   det.appendChild(top);
   if(st.sg&&E.mano) det.appendChild(el('p','fav mal','Esta carga la mano. Con el dedo mal, déjala para cuando se te cure.'));
-  if(E.antes){ var P=POR[E.antes], q=bt('fantes',null,function(){ abre(P); }); q.innerHTML=svg(BLOQUES.plio.ico); q.appendChild(el('span','','Antes: '+P.t+' ('+P.min+' min)')); q.appendChild(el('b','','Abrir')); det.appendChild(q); }
+  if(E.antes){ var P=POR[E.antes], q=el('p','fplt','Pliometría que toca: '); q.appendChild(bt('fmb',P.t,function(){ abre(P); })); if(P.mano&&st.sg) q.appendChild(document.createTextNode('(carga la mano)')); det.appendChild(q); }
   if(E.timer) det.appendChild(bt('btn ftimer','Abrir en el timer',function(){ alTimer(E); }));
   if(filaRon(E)>=0){ var m=marcados(E).length, N=E.ej[filaRon(E)].s, c=el('div','fcont'), c1=el('div','fhoy'); c1.appendChild(el('b','',String(m))); c1.appendChild(el('span','','de '+N+' intervalos')); c.appendChild(c1);
     [[sumaRon(E.id,lunes()),'esta semana'],[sumaRon(E.id),'en total']].forEach(function(x){ var q=el('div'); q.appendChild(el('b','',String(x[0]))); q.appendChild(el('span','',x[1])); c.appendChild(q); }); det.appendChild(c); }
