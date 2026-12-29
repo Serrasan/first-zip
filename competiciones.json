@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:40:01.550Z",
+ "updated": "2026-12-29T16:21:03.777Z",
  "comps": [
   {
    "cat": "",
@@ -7,7 +7,7 @@
    "country": "España",
    "date": "2027-01-09",
    "deadline": "",
-   "end": "2027-01-10",
+   "end": "2027-01-09",
    "mods": [
     "gi",
     "nogi"
@@ -37,7 +37,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/34104",
    "posterUrl": "https://smoothcomp.com/pictures/t/10307147-o4el/dojjo-open-altea-2026.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-34104.jpg"
   },
   {
    "cat": "Campeonato europeo",
@@ -94,7 +95,8 @@
    "deadline": "",
    "url": "https://kimuracup.smoothcomp.com/en/event/35753",
    "posterUrl": "https://smoothcomp.com/pictures/t/10424911-44h7/kimura-cup-madrid-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-35753.jpg"
   },
   {
    "id": "sc-37065",
@@ -112,7 +114,8 @@
    "deadline": "",
    "url": "https://circuitocanariobjj.smoothcomp.com/en/event/37065",
    "posterUrl": "https://smoothcomp.com/pictures/t/11067973-atss/circuito-canario-de-bjj-2026-4a-etapa-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-37065.jpg"
   },
   {
    "id": "sc-37013",
@@ -130,7 +133,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/37013",
    "posterUrl": "https://smoothcomp.com/pictures/t/11030108-dh5d/international-iiexpo-european-oso-duro-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-37013.jpg"
   },
   {
    "id": "sc-36018",
@@ -148,7 +152,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/36018",
    "posterUrl": "https://smoothcomp.com/pictures/t/10922055-mix3/lleida-challenge-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36018.jpg"
   },
   {
    "id": "sc-36137",
@@ -166,7 +171,8 @@
    "deadline": "",
    "url": "https://polaris.smoothcomp.com/en/event/36137",
    "posterUrl": "https://smoothcomp.com/pictures/t/10599822-ains/polaris-open-spain-madrid-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36137.jpg"
   },
   {
    "id": "sc-36243",
@@ -184,7 +190,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/36243",
    "posterUrl": "https://smoothcomp.com/pictures/t/10641319-subu/open-villanueva-del-rio-segura-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36243.jpg"
   },
   {
    "cat": "",
@@ -209,8 +216,8 @@
   {
    "id": "sc-36550",
    "name": "KIMURA CUP SALOU 2027",
-   "date": "2027-02-27",
-   "end": "2027-02-27",
+   "date": "2027-02-28",
+   "end": "2027-02-28",
    "city": "Salou - Tarragona",
    "country": "España",
    "org": "Smoothcomp",
@@ -222,7 +229,8 @@
    "deadline": "",
    "url": "https://kimuracup.smoothcomp.com/en/event/36550",
    "posterUrl": "https://smoothcomp.com/pictures/t/10789974-u90q/kimura-cup-salou-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36550.jpg"
   },
   {
    "id": "sc-36802",
@@ -240,7 +248,8 @@
    "deadline": "",
    "url": "https://aejjb.smoothcomp.com/en/event/36802",
    "posterUrl": "https://smoothcomp.com/pictures/t/10920671-zffr/xviii-campeonato-de-espana-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36802.jpg"
   },
   {
    "id": "sc-36798",
@@ -258,7 +267,8 @@
    "deadline": "",
    "url": "https://spainbjjtour.smoothcomp.com/en/event/36798",
    "posterUrl": "https://smoothcomp.com/pictures/t/10907865-wq6z/castilla-y-leon-bjj-cup-gi-no-gi-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36798.jpg"
   },
   {
    "id": "sc-36883",
@@ -294,7 +304,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/37414",
    "posterUrl": "https://smoothcomp.com/pictures/t/11238832-43k8/all-stars-bjj-espana-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-37414.jpg"
   },
   {
    "id": "sc-36501",
@@ -312,7 +323,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/36501",
    "posterUrl": "https://smoothcomp.com/pictures/t/11156023-xvl5/open-archena-bjj-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36501.jpg"
   },
   {
    "id": "sc-35896",
@@ -329,7 +341,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/35896",
    "posterUrl": "https://smoothcomp.com/pictures/t/10815512-ojsg/tactical-submission-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-35896.jpg"
   },
   {
    "id": "sc-36666",
@@ -347,7 +360,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/36666",
    "posterUrl": "https://smoothcomp.com/pictures/t/10921658-lm6k/yamato-championship-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36666.jpg"
   },
   {
    "id": "sc-37200",
@@ -365,13 +379,14 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/37200",
    "posterUrl": "https://smoothcomp.com/pictures/t/11130055-ajux/apex-iberica-bjj-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-37200.jpg"
   },
   {
    "id": "sc-36595",
    "name": "KIMURA CUP ALICANTE 2027",
-   "date": "2027-05-01",
-   "end": "2027-05-01",
+   "date": "2027-05-02",
+   "end": "2027-05-02",
    "city": "Mutxamel - Alicante",
    "country": "España",
    "org": "Smoothcomp",
@@ -383,7 +398,8 @@
    "deadline": "",
    "url": "https://kimuracup.smoothcomp.com/en/event/36595",
    "posterUrl": "https://smoothcomp.com/pictures/t/10803565-cqr0/kimura-cup-alicante-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-36595.jpg"
   },
   {
    "id": "sc-37415",
@@ -401,7 +417,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/37415",
    "posterUrl": "https://smoothcomp.com/pictures/t/11238888-kax4/all-stars-bjj-barcelona-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-37415.jpg"
   },
   {
    "cat": "",
@@ -439,7 +456,8 @@
    "deadline": "",
    "url": "https://smoothcomp.com/en/event/37417",
    "posterUrl": "https://smoothcomp.com/pictures/t/11238933-2r6y/all-stars-bjj-barca-2027.jpg",
-   "src": "smoothcomp"
+   "src": "smoothcomp",
+   "cartel": "carteles/sc-37417.jpg"
   }
  ]
 }
