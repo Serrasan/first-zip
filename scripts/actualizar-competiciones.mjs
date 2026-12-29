@@ -73,6 +73,25 @@ async function main() {
   const before = comps.length;
   comps = comps.filter(c => (c.end || c.date) >= today).sort((a, b) => a.date < b.date ? -1 : 1);
   console.log(`añadidos ${added}, con fecha nueva ${changed}, quitados ${before - comps.length}, total ${comps.length}`);
+  // carteles: se guarda una copia en carteles/<id>.<ext> y se borran los de torneos pasados
+  fs.mkdirSync('carteles', { recursive: true });
+  const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+  for (const c of comps) {
+    if (c.cartel && fs.existsSync(c.cartel)) continue;
+    if (c.poster) continue;
+    try {
+      let u = c.posterUrl;
+      if (!u) { u = dec(meta(await get(c.url), 'og:image')); if (/^https?:/.test(u)) c.posterUrl = u; }
+      if (!/^https?:/.test(u || '')) { console.log('sin cartel', c.id); continue; }
+      const r = await fetch(u, { headers: UA }), ext = EXT[(r.headers.get('content-type') || '').split(';')[0]];
+      if (!r.ok || !ext) { console.log('cartel falla', c.id, r.status, r.headers.get('content-type')); continue; }
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length > 3e6) { console.log('cartel muy grande', c.id, buf.length); continue; }
+      c.cartel = `carteles/${c.id}.${ext}`; fs.writeFileSync(c.cartel, buf); console.log('cartel', c.id, buf.length);
+    } catch (e) { console.log('cartel falla', c.id, e.message); }
+  }
+  const usados = new Set(comps.map(c => c.cartel).filter(Boolean));
+  for (const f of fs.readdirSync('carteles')) if (!usados.has('carteles/' + f)) fs.rmSync('carteles/' + f);
   fs.writeFileSync('competiciones.json', JSON.stringify({ updated: new Date().toISOString(), comps }, null, 1));
   // 4) calendario .ics
   const esc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
