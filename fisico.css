@@ -208,4 +208,9 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
 .fsu{display:flex;align-items:center;gap:10px;width:100%;max-width:460px;min-height:48px;margin-top:8px;padding:5px 8px 5px 5px;text-align:left;background:transparent;border:1px dashed #b9b490;border-radius:4px;color:var(--ink);cursor:pointer;font:inherit}
 .fsu img{flex:none;width:56px;height:42px;border-radius:2px;object-fit:cover}.fsu>span{display:flex;flex-direction:column;min-width:0;line-height:1.3}.fsu i{font-style:normal;font-size:13px;opacity:.8}.fsu b{font-size:15px}.fsu span span{font-size:14px}
 .fsu:hover{border-color:var(--gold-hi)}.fsu:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
-@media (max-width:640px){.fli .fsu{margin-left:-88px;width:calc(100% + 88px)}}
+@media (max-width:640px){.fli .fsu{margin-left:-88px;width:calc(100% + 88px);margin-top:14px}}
+
+.fgui{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 20px}.fgui[open]{padding-bottom:18px}
+.fgui summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font:800 18px/1.2 var(--f-display)}.fgui summary::-webkit-details-marker{display:none}.fgui summary::before{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);transition:transform .15s}.fgui summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.fgug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:8px 0 16px}.fgug h4{margin:0 0 4px;font-size:16.5px;color:var(--gold-hi)}.fgug dl{margin:0}.fgug dl div{padding:8px 0;border-top:1px solid var(--line)}.fgug dt{font-weight:600}.fgug dd{margin:1px 0 0;font-size:15px}.fgui .fnota a{color:inherit;text-decoration:underline;display:inline-block;padding:13px 2px;margin:-13px 0}
+@media (max-width:640px){.fgui{padding-inline:14px}.fgug{grid-template-columns:minmax(0,1fr)}}

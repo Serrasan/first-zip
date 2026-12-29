@@ -24,6 +24,13 @@ var ENTRENOS=[
     {n:'Press Francés',t:'68F8A292',s:3,r:'8–12',nota:'Superserie B2',kg:1,desc:90},
     {n:'Pullover',t:'67280085',s:2,r:'4–8',nota:'Cada repetición, 3–5 s. Superserie C1',kg:1,desc:60},
     {n:'Aperturas',t:'12017185',s:2,r:'4–8',nota:'Cada repetición, 3–5 s. Superserie C2',kg:1,desc:60}]},
+  {id:'hv-4d967360-4f2a-4b66-9b8d-b0891630edf2',b:'pesas',sgt:1,mano:1,t:'Torso 2',antes:'plio-inf-b',min:40,foco:'Banca, remo y brazos',hv:1,ej:[
+    {n:'Press de Banca',t:'79D0BB3A',s:3,r:'4–8',nota:'Solo: con topes, y deja 1 o 2 repeticiones',kg:1,desc:120},
+    {n:'Remo Inclinado',t:'55E6546F',s:3,r:'4–8',kg:1,desc:120},
+    {n:'Curl de Bíceps Inclinado',t:'8BAB2735',s:3,r:'8–12',nota:'Superserie A1',kg:1,desc:60},
+    {n:'Extensión de Tríceps',t:'8347DFD1',s:3,r:'8–12',nota:'Con las dos manos. Superserie A2',kg:1,desc:60},
+    {n:'Elevación de disco por encima de la cabeza',t:'54E60954',s:4,r:'15–20',nota:'Superserie B1',kg:1,desc:60},
+    {n:'Vuelos Posteriores a Un Brazo',t:'9264ADA1',s:3,r:'15–20',lado:1,nota:'Superserie B2',kg:1,desc:60}]},
   {id:'hv-ab6677c9-5879-48d5-9507-ccf0d7e526d7',b:'pesas',t:'Dia 1 Pierna',antes:'plio-sup-a',min:45,foco:'Cadena posterior y cuello',hv:1,ej:[
     {n:'Sentadilla Búlgara',t:'B5D3A742',s:3,r:'4–8',lado:1,kg:1,desc:120},
     {n:'Extensión de Espalda',t:'091737FA',s:2,r:'4–8',nota:'Superserie A1',kg:1,desc:90},
@@ -38,25 +45,12 @@ var ENTRENOS=[
     {n:'Curl de Piernas Acostado',t:'B8127AD1',s:2,r:'10–12',nota:'Superserie B2',kg:1,desc:60},
     {n:'Flexiones de Cuello Acostado',t:'31B8DA0F',s:3,r:'20–30',nota:'Flexiones laterales. Superserie C1',kg:1,desc:60},
     {n:'Levantamiento de Piernas en Barra',t:'F8356514',s:3,r:'8–12',nota:'Superserie C2',desc:60}]},
-  {id:'hv-4d967360-4f2a-4b66-9b8d-b0891630edf2',b:'pesas',t:'Torso 2',antes:'plio-inf-b',min:40,foco:'Banca, remo y brazos',hv:1,ej:[
-    {n:'Press de Banca',t:'79D0BB3A',s:3,r:'4–8',nota:'Solo: con topes, y deja 1 o 2 repeticiones',kg:1,desc:120},
-    {n:'Remo Inclinado',t:'55E6546F',s:3,r:'4–8',kg:1,desc:120},
-    {n:'Curl de Bíceps Inclinado',t:'8BAB2735',s:3,r:'8–12',nota:'Superserie A1',kg:1,desc:60},
-    {n:'Extensión de Tríceps',t:'8347DFD1',s:3,r:'8–12',nota:'Con las dos manos. Superserie A2',kg:1,desc:60},
-    {n:'Elevación de disco por encima de la cabeza',t:'54E60954',s:4,r:'15–20',nota:'Superserie B1',kg:1,desc:60},
-    {n:'Vuelos Posteriores a Un Brazo',t:'9264ADA1',s:3,r:'15–20',lado:1,nota:'Superserie B2',kg:1,desc:60}]},
   {id:'pierna-a',b:'pesas',t:'Pierna A',min:60,foco:'Fuerza de base e ingles fuertes',antes:'plio-sup-a',ej:[
     {n:'Sentadilla trasera',s:4,r:'5',nota:'RPE 7–8. Solo: barras de seguridad justo bajo tu punto más bajo',kg:1,desc:150,casa:{n:'Sentadilla búlgara con mochila',r:'8',lado:1}},
     {n:'Peso muerto rumano',s:3,r:'8',nota:'Cadera atrás, espalda recta',kg:1,desc:120,casa:{n:'Peso muerto a una pierna con mochila',r:'10',lado:1}},
     {n:'Sentadilla búlgara',s:3,r:'8',lado:1,kg:1,desc:90,casa:{n:'Zancada atrás',r:'10',lado:1}},
     {n:'Plancha Copenhague',s:3,seg:20,lado:1,desc:60,casa:{n:'Plancha Copenhague en una silla firme',seg:20,lado:1}},
     {n:'Paseo del granjero',s:3,r:'30 m',nota:'Agarre y tronco firmes',kg:1,desc:90,casa:{n:'Paseo con garrafas de agua',r:'30 m'}}]},
-  {id:'torso-a',b:'pesas',t:'Torso A',min:45,foco:'Empuje y tirón básicos, más agarre',antes:'plio-inf-a',ej:[
-    {n:'Press banca',s:4,r:'5',nota:'RPE 7 como mucho. Solo: con topes en el banco',kg:1,desc:150,casa:{n:'Flexiones con pausa abajo',r:'8–12'}},
-    {n:'Dominadas',s:4,r:'5',nota:'Con lastre si te sobran',kg:1,desc:150,casa:{n:'Remo invertido bajo una mesa firme',r:'10'}},
-    {n:'Press landmine a una mano',s:3,r:'8',lado:1,nota:'Empuje de luchador',kg:1,desc:90,casa:{n:'Flexiones en V (pike)',r:'8'}},
-    {n:'Remo con barra',s:3,r:'8',kg:1,desc:90,casa:{n:'Remo con mochila cargada',r:'12'}},
-    {n:'Colgarse de la barra',s:3,r:'al máximo',nota:'Agarre',desc:90,casa:{n:'Retorcer una toalla fuerte',seg:30}}]},
   {id:'pierna-b',b:'pesas',t:'Pierna B',min:55,foco:'Cadera potente para derribar y presionar',antes:'plio-sup-b',ej:[
     {n:'Peso muerto con barra hexagonal',s:4,r:'4',nota:'RPE 8',kg:1,desc:180,casa:{n:'Peso muerto a una pierna con mochila',r:'8',lado:1}},
     {n:'Sentadilla frontal o goblet',s:3,r:'6',nota:'Si es frontal, con barras de seguridad',kg:1,desc:120,casa:{n:'Sentadilla goblet con mochila',r:'12'}},
@@ -64,12 +58,6 @@ var ENTRENOS=[
     {n:'Peso muerto a una pierna',s:3,r:'8',lado:1,kg:1,desc:90,casa:{n:'Curl femoral deslizando los talones',r:'8'}},
     {n:'Empuje de trineo',s:4,r:'15 m',nota:'Cadera baja, como un derribo',kg:1,desc:90,casa:{n:'Marcha del oso',r:'15 m'}},
     {n:'Pallof press',s:3,r:'10',lado:1,kg:1,desc:60,casa:{n:'Plancha tocando hombros',r:'10',lado:1}}]},
-  {id:'torso-b',b:'pesas',t:'Torso B',min:45,foco:'Hombro sano y espalda que aguanta agarres',antes:'plio-inf-b',ej:[
-    {n:'Press militar',s:4,r:'6',kg:1,desc:150,casa:{n:'Flexiones en V (pike)',r:'8'}},
-    {n:'Remo con apoyo en el pecho',s:4,r:'8',kg:1,desc:90,casa:{n:'Remo con mochila cargada',r:'12'}},
-    {n:'Fondos',s:3,r:'8',kg:1,desc:90,casa:{n:'Fondos entre dos sillas firmes',r:'10'}},
-    {n:'Dominadas supinas',s:3,r:'8',kg:1,desc:120,casa:{n:'Remo invertido con agarre supino',r:'8–10'}},
-    {n:'Face pull o aperturas con banda',s:3,r:'15',desc:60,casa:{n:'Y-T-W boca abajo en el suelo',r:'10'}}]},
 
   // Pliometría: 30 s de ejercicio y 30 s de descanso, con 3, 4 y 5 series, de menor a mayor intensidad (int 1 a 3).
   // niv: el mismo hueco en tres niveles, de más fácil a más duro. seq: el timer recorre los ejercicios en orden
@@ -210,7 +198,7 @@ var SUS={
 for(var kS in SUS) if(!IMG[SUS[kS][0]]) IMG[SUS[kS][0]]=SUS[kS][1];
 function susti(e){ var x=SUS[e.n]; return x&&Object.assign({s:e.s,r:e.r,seg:e.seg,lado:e.lado,ron:e.ron},x[2],{n:x[0]}); }
 function fotos(n,t){ var g=(window.DIBUJOS||{})[t?H.dibujo(t):IMG[n]||(H.clave({n:n}).slice(0,2)!=='n:'?H.dibujo(H.clave({n:n})):'mancuerna')]; return g?['data:image/svg+xml,'+encodeURIComponent(g)]:[]; }
-var VIEJOS={'movi-flex':{t:'Flexibilidad de noche',b:'movi',min:15}};
+var VIEJOS={'movi-flex':{t:'Flexibilidad de noche',b:'movi',min:15},'torso-a':{t:'Torso A',b:'pesas',min:45},'torso-b':{t:'Torso B',b:'pesas',min:45}};
 var POR={}; ENTRENOS.forEach(function(e){ POR[e.id]=e; }); var FIJOS=ENTRENOS.slice();
 
 /* ---------- estado (en este dispositivo; en el artifact, además en tu espacio privado) ---------- */
@@ -340,14 +328,23 @@ function pintaBloques(){ var bs=el('div','fbs'); bs.setAttribute('role','group')
 var det;
 function vEntrenos(){ vista.appendChild(grupo([[false,'Todos los entrenos'],[true,'Sin agarre']],!!st.sg,function(v){ st.sg=v; save(); pinta(); },'Qué entrenos ver','fsg')); if(st.sg) vista.appendChild(el('p','fnota fsgn','Entrenos que no te hacen cerrar la mano. Los que sí la cargan lo avisan. Elige el que quieras, en el orden que quieras. Si algo te molesta en el dedo, sáltalo.')); vista.appendChild(pintaBloques()); var b=st.b, lista=ENTRENOS.filter(function(e){ return e.b===b&&(st.sg?e.sg||e.sgt:!e.sg); }), sel=lista.some(function(e){ return e.id===st.sel[b]; })?st.sel[b]:lista[0].id, cu=el('div','fcuerpo'), ses=el('div','fses'), mix=lista.some(function(e){ return e.hv; }); ses.setAttribute('role','group'); ses.setAttribute('aria-label','Entrenos');
   lista.forEach(function(e,i){ if(mix&&(!i||!!lista[i-1].hv!==!!e.hv)) ses.appendChild(el('h4','fgr',e.hv?'Mis rutinas':'First Sip')); var x=bt('fsb',null,function(){ st.sel[b]=e.id; save(); pinta(); }); x.setAttribute('aria-pressed',String(e.id===sel)); x.appendChild(el('b','',e.t)); var u=ultimo(e.id); x.appendChild(el('span','',e.min+' min · '+(st.sg&&e.mano?'carga la mano':u?hace(u.at):'sin hacer'))); ses.appendChild(x); });
-  det=el('div','fdet'); cu.appendChild(ses); cu.appendChild(det); if(b==='movi'&&!st.sg) vista.appendChild(pauta()); vista.appendChild(cu); detalle(POR[sel]); var a=ses.querySelector('[aria-pressed="true"]'); if(a&&ses.scrollWidth>ses.clientWidth) ses.scrollLeft=a.offsetLeft-ses.offsetLeft-60; }
+  det=el('div','fdet'); cu.appendChild(ses); cu.appendChild(det); if(b==='movi'){ if(!st.sg) vista.appendChild(pauta()); vista.appendChild(guia()); } vista.appendChild(cu); detalle(POR[sel]); var a=ses.querySelector('[aria-pressed="true"]'); if(a&&ses.scrollWidth>ses.clientWidth) ses.scrollLeft=a.offsetLeft-ses.offsetLeft-60; }
 /* pauta de cadera: 8 semanas. El inicio va en st.plan.cad (un lunes), así se guarda con el plan */
+// guía de movilidad: cuánto, con qué carga y cuándo
+var GUIA=[
+  ['Cuánto',[['A la semana','Unos 60 min en 4 ratos: 2 fuertes y 2 flojos.'],['Por músculo','Hasta 4 min por sesión y 10 min por semana. Más no mejora más.'],['Intensidad','6 o 7 de 10. Llegar al dolor no aporta nada.'],['Plazo','8 semanas. Hazte una foto al empezar y otra al acabar.']]],
+  ['Con qué carga',[['Fuerte, 20 min','Cadera con carga A o B. 2 o 3 series de 5 a 8, bajando en 3 s. Que te sobren 2 o 3 repeticiones.'],['Flojo, 10 min','Cadera después del tatami. 2 × 60 s por zona, respirando tranquilo.'],['Subir peso','Solo si bajas igual de abajo.'],['Cada cuarta semana','La mitad de series.'],['Si llegas cargado','Cambia el fuerte por el flojo.']]],
+  ['Cuándo',[['Antes de pesas','3 a 5 min en movimiento.'],['Después de pesas','El fuerte, mejor el día de pierna.'],['Antes de BJJ o MMA','5 min: 90/90, cosaca y zancada con giro. Nada quieto más de 60 s por músculo: quita fuerza.'],['Después de BJJ o MMA','10 min flojos.'],['Día libre','Fuerte o flojo, tras 5 min de calentar.'],['Evita','El fuerte justo antes de luchar o la víspera de competir.']]],
+  ['Qué trabajar',[['Cadera','Rotación y aductores primero, por la guardia. Luego flexores e isquios.'],['General','10 min, 2 días: espalda alta, hombros y tobillos.'],['Para','Si notas un pinchazo en la ingle o dolor en la rodilla. Si se repite, que te lo mire un fisio.']]]];
+function guia(){ var d=el('details','fgui'); d.open=!!st.guia; d.ontoggle=function(){ st.guia=d.open; save(); }; d.appendChild(el('summary','','Cómo mejorar la movilidad')); var g=el('div','fgug');
+  GUIA.forEach(function(s){ var c=el('section'), dl=el('dl'); c.appendChild(el('h4','',s[0])); s[1].forEach(function(x){ var q=el('div'); q.appendChild(el('dt','',x[0])); q.appendChild(el('dd','',x[1])); dl.appendChild(q); }); c.appendChild(dl); g.appendChild(c); }); d.appendChild(g);
+  var f=el('p','fnota','Los topes de minutos y el aviso de los 60 s salen de estudios ('); [['Ingram 2024','https://pubmed.ncbi.nlm.nih.gov/39614059/'],['Chaabene 2019','https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680/']].forEach(function(x,i){ if(i) f.appendChild(document.createTextNode(' y ')); var a=el('a','',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener'; f.appendChild(a); }); f.appendChild(document.createTextNode('). El resto es criterio de entrenador.')); d.appendChild(f); return d; }
 var PAUTA=[['movi-cadera',1],['movi-cadera-b',1],['movi-cadera-c',2]];
 function pauta(){ var c=el('section','fpau'), t0=st.plan.cad, h=el('div','fpah'), n=t0?Math.round((lunes()-t0)/(7*DIA))+1:0; c.setAttribute('aria-label','Pauta de cadera'); c.appendChild(h);
   function boton(x){ return bt('btn',x,function(){ var d=new Date(lunes()); if(hoyN()>2) d.setDate(d.getDate()+7); st.plan.cad=d.getTime(); guardaPlan(); pinta(); }); }
   if(!t0||n>8){ h.appendChild(el('h3','',t0?'Ocho semanas de cadera, hechas':'Pauta de cadera: 8 semanas')); h.appendChild(el('p','',t0?'Repite la foto en cosaca, pancake y mariposa y compárala con la primera.':'Una hora a la semana en cuatro ratos: A, B y dos de estirar después del tatami.')); c.appendChild(boton(t0?'Empezar otra vez':'Empezar')); return c; }
   h.appendChild(el('h3','',n<1?'Cadera: empiezas el '+new Date(t0).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'}):'Cadera: semana '+n+' de 8'));
-  h.appendChild(el('p','',n<2?'Hazte la foto de partida en cosaca, pancake y mariposa. Poco peso y busca profundidad.':n===2?'Poco peso y busca profundidad.':n===4||n===8?'Esta semana toca foto: cosaca, pancake y mariposa. Si no ves cambio, añade un rato más de estirar.':'Sube peso solo si bajas igual de abajo.'));
+  h.appendChild(el('p','',n<2?'Hazte la foto de partida en cosaca, pancake y mariposa. Poco peso y busca profundidad.':n===2?'Poco peso y busca profundidad.':n===4||n===8?'Semana suave: la mitad de series. Y toca foto: cosaca, pancake y mariposa. Si no ves cambio, añade un rato más de estirar.':'Sube peso solo si bajas igual de abajo.'));
   var g=el('div','fpag'), S=sesiones(), l=lunes(); PAUTA.forEach(function(p){ var E=POR[p[0]], k=S.filter(function(s){ return s.at>=l&&s.id===E.id; }).length, x=bt('fpai'+(k>=p[1]?' ok':''),null,function(){ abre(E); }); x.appendChild(el('b','',E.t)); x.appendChild(el('span','',(k>=p[1]?'✓ ':'')+k+' de '+p[1]+' esta semana')); g.appendChild(x); }); c.appendChild(g);
   var ya=false, q=bt('fmb','Dejar la pauta',function(){ if(!ya){ ya=true; q.textContent='Sí, dejarla'; return; } delete st.plan.cad; guardaPlan(); pinta(); }); c.appendChild(q); return c; }
 function txt(e){ return (e.seg?seg(e.seg):e.r+(e.s===1&&/^\d+$/.test(e.r)?' veces':''))+(e.lado?' por lado':''); }
