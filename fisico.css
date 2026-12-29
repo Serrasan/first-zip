@@ -204,3 +204,8 @@ section.fisico .wrap{padding-block:32px 56px;display:flex;flex-direction:column;
   section.videos .card .mb{width:42px;height:42px;min-width:42px;font-size:16px;box-shadow:0 2px 8px rgb(20 30 60 / .35)}
   .plx{width:44px;height:44px}
 }
+
+.fsu{display:flex;align-items:center;gap:10px;width:100%;max-width:460px;min-height:48px;margin-top:8px;padding:5px 8px 5px 5px;text-align:left;background:transparent;border:1px dashed #b9b490;border-radius:4px;color:var(--ink);cursor:pointer;font:inherit}
+.fsu img{flex:none;width:56px;height:42px;border-radius:2px;object-fit:cover}.fsu>span{display:flex;flex-direction:column;min-width:0;line-height:1.3}.fsu i{font-style:normal;font-size:13px;opacity:.8}.fsu b{font-size:15px}.fsu span span{font-size:14px}
+.fsu:hover{border-color:var(--gold-hi)}.fsu:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+@media (max-width:640px){.fli .fsu{margin-left:-88px;width:calc(100% + 88px)}}
