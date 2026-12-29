@@ -1,7 +1,7 @@
 name: Actualizar competiciones
 on:
   schedule:
-    - cron: '17 5 * * *'   # cada día a las 7:17 (hora de Madrid en verano)
+    - cron: '23 */6 * * *'   # cada 6 horas; GitHub puede retrasarlo un rato
   workflow_dispatch: {}
 permissions:
   contents: write

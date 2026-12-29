@@ -48,12 +48,15 @@ async function main() {
     } catch (e) { console.log('lista falla', u, e.message); }
   }
   // 2) torneos de BJJ/grappling en España que aún no tenemos
-  let added = 0, es = 0;
+  let added = 0, changed = 0, es = 0;
   const shortCity = s => { const parts = String(s || '').split(',').map(x => x.replace(/\b\d{4,5}\b/g, '').trim()).filter(Boolean); return parts.length ? parts[parts.length - 1] : ''; };
   for (const e of events) {
     if (e.location_country !== 'ES' || e.eventEnded) continue;
     es++;
     const id = 'sc-' + e.id;
+    // si ya la tenemos, corrige la fecha por si la han movido
+    if (known.has(id) && e.startdate) { const c = comps.find(x => x.id === id), fin = e.enddate || e.startdate;
+      if (c && (c.date !== e.startdate || (c.end || c.date) !== fin)) { console.log('cambia de fecha', id, c.date, '→', e.startdate); c.date = e.startdate; c.end = fin; changed++; } }
     if (known.has(id) || !e.startdate || e.startdate < today) continue;
     const name = dec(e.title);
     if (!SPORT.test(name) && !(e.categoryGroups || []).includes('1')) { console.log('omitido (no es BJJ)', e.id, name); continue; }
@@ -69,7 +72,7 @@ async function main() {
   // 3) quitar pasados, ordenar y guardar
   const before = comps.length;
   comps = comps.filter(c => (c.end || c.date) >= today).sort((a, b) => a.date < b.date ? -1 : 1);
-  console.log(`añadidos ${added}, quitados ${before - comps.length}, total ${comps.length}`);
+  console.log(`añadidos ${added}, con fecha nueva ${changed}, quitados ${before - comps.length}, total ${comps.length}`);
   fs.writeFileSync('competiciones.json', JSON.stringify({ updated: new Date().toISOString(), comps }, null, 1));
   // 4) calendario .ics
   const esc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
