@@ -1,7 +1,7 @@
 {
   "name": "First Sip · BJJ",
   "short_name": "First Sip",
-  "description": "Instruccionales, competiciones y timer de rounds de BJJ.",
+  "description": "Instruccionales, competiciones y entrenos de físico para BJJ.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -33,17 +33,6 @@
     {
       "name": "Físico",
       "url": "./#fisico",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Timer de rounds",
-      "short_name": "Timer",
-      "url": "./#timer",
       "icons": [
         {
           "src": "icons/icon-192.png",
